@@ -13,7 +13,7 @@ import {
 } from "./background.js";
 
 it("accepts an Amazon replay snapshot for the ASIN Chrome reports after switching variants", () => {
-  const sender = { url: "https://www.amazon.com/dp/B0DPXYBWPD", tab: { url: "https://www.amazon.com/dp/B0D523L7YN?th=1" } };
+  const sender = { url: "https://www.amazon.com/dp/B0DPXYBWPD", tab: { url: "https://www.amazon.com/dp/B0D523L7YN?th=1" } } as unknown as chrome.runtime.MessageSender;
   expect(matchesReplayProductPage(sender, "amazon", "B0D523L7YN")).toBe(true);
   expect(matchesReplayProductPage(sender, "amazon", "B0DPXYBWPE")).toBe(false);
   expect(matchesReplayProductPage({ ...sender, url: "https://www.ebay.com/itm/366731036386" }, "amazon", "B0D523L7YN")).toBe(false);
@@ -48,7 +48,7 @@ function storage(settings?: unknown, extraValues: Record<string, unknown> = {}) 
     ...(settings ? { [AI_SETTINGS_KEY]: settings } : {}),
     ...extraValues,
   };
-  return {
+  const area = {
     values,
     get: vi.fn(async () => ({ ...values })),
     set: vi.fn(async (items: Record<string, unknown>) => {
@@ -58,6 +58,8 @@ function storage(settings?: unknown, extraValues: Record<string, unknown> = {}) 
       delete values[key];
     }),
   };
+  // Only get/set/remove are used by the code under test.
+  return area as typeof area & chrome.storage.StorageArea;
 }
 
 describe("background neutralization coordinator", () => {
