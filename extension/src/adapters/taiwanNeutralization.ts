@@ -103,7 +103,11 @@ const rules: Record<Retailer, Rule[]> = {
     { selector: '.mini-vouchers, [role="tooltip"]:has(.voucher-ticket-list__list), .product-shop-vouchers__voucher', reason: "promotion" },
     { selector: "p", reason: "promotion", match: (element) => /^券後價\s*[>›]?$/.test(text(element)) },
     { selector: "section:has(> h2), div:has(> h2)", reason: "upsell",
-      match: (element) => text(element.querySelector(":scope > h2")) === "促銷組合" },
+      match: (element) => /^(?:促銷組合|加購優惠|加價購)$/.test(text(element.querySelector(":scope > h2"))) },
+    // Flash-sale banners carry their own countdown; match on visible text so
+    // the rule survives class-name changes.
+    { selector: "div, section", reason: "countdown",
+      match: (element) => element.childElementCount <= 6 && /^(?:限時特賣|蝦皮特賣|閃購)\s*(?:結束於|倒數)?\s*[\d:\s]*$/.test(text(element)) },
   ],
   momo: [
     { selector: '.prdPromotion li, .prdCoupon li, [data-testid="momo-promotion"]', reason: "promotion" },

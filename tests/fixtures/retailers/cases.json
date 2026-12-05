@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "note": "Sanitized minimal fixtures. `hidden` must be suppressed by Neutralize and restored afterwards; `kept` must stay visible.",
+  "cases": [
+    { "retailer": "temu", "file": "temu.html", "url": "https://www.temu.com/ca/12oz-insulated-bottle-g-606223558656569.html",
+      "name": "12 oz Stainless Steel Insulated Bottle with Straw", "price": "CA$13.60", "variant": "Unicorn",
+      "hidden": ["#countdown", "#scarcity", "#coupon"], "kept": ["#price", "#variant", "#cart", "#delivery"] },
+    { "retailer": "shopee", "file": "shopee.html", "url": "https://shopee.tw/product/2553678/25253151749",
+      "name": "K2 替換吸嘴 2 入", "price": "$40", "variant": "K2 吸嘴",
+      "hidden": ["#flash", "#vouchers", "#bundle", "#addon"], "kept": ["#price", "#variant", "#shipping", "#purchase", "#cart"] },
+    { "retailer": "momo", "file": "momo.html", "url": "https://www.momoshop.com.tw/product/8881689",
+      "name": "膳魔師 JNF-502 不鏽鋼真空保溫瓶 500ml", "price": "899 元", "variant": "丁香嫩紫",
+      "hidden": ["#coupon", "#card"], "kept": ["#price", "#variant", "#exclusion", "#shipping", "#cart"] },
+    { "retailer": "pchome", "file": "pchome.html", "url": "https://24h.pchome.com.tw/prod/DEBWN3-A900JXKJ3",
+      "name": "膳魔師 JNL-S500 不鏽鋼真空保溫瓶 500ml", "price": "$1,935", "variant": "橄欖綠",
+      "hidden": ["#discount", "#promotions"], "kept": ["#price", "#variant", "#shipping", "#purchase"] },
+    { "retailer": "amazon", "file": "amazon.html", "url": "https://www.amazon.com/dp/B0CNQ6S8QD",
+      "name": "Silicone Protective Boot for 32 oz Bottles", "price": "TWD 131.63", "variant": "Black Shiny Purple",
+      "hidden": ["#savings", "#dealBadge_feature_div", "#socialProofingAsinFaceout_feature_div"], "kept": ["#price", "#variant", "#add-to-cart-button", "#buy-now-button"] },
+    { "retailer": "ebay", "file": "ebay.html", "url": "https://www.ebay.com/itm/237182362202",
+      "name": "Insulated Bottle 64 oz Pink Horizon", "price": "USD 113.50", "variant": "64 oz",
+      "hidden": ["#countdown", "#watchers"], "kept": ["#price", "#variant", "#binBtn_btn_1", "#atcBtn_btn_1"] }
+  ]
+}

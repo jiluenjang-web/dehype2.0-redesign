@@ -8,43 +8,43 @@
   </head>
   <body>
     <header class="app-header">
-      <button class="brand-button" type="button" data-view-target="home" aria-label="Dehype home"><img class="brand-icon" src="../../img/Dehype.png" alt=""><span class="brand-word">DE<span>HYPE</span></span></button>
+      <button class="brand-button" type="button" data-view-target="home" aria-label="Dehype home" data-i18n-attr="aria-label:brandHome"><img class="brand-icon" src="../../img/Dehype.png" alt=""><span class="brand-word">DE<span>HYPE</span></span></button>
     </header>
 
     <main>
       <section id="home-view" class="view home-view" data-view="home">
-        <p class="eyebrow"><span>01</span> / Quiet buying assistant</p>
-        <h1>Keep the product.<br><em>Lose the pressure.</em></h1>
-        <p class="intro">Dehype softens persuasive shopping cues while keeping product facts and layout intact.</p>
+        <p class="eyebrow"><span>01</span> / <span data-i18n="homeEyebrow">Quiet buying assistant</span></p>
+        <h1><span data-i18n="homeTitle1">Keep the product.</span><br><em data-i18n="homeTitle2">Lose the pressure.</em></h1>
+        <p class="intro" data-i18n="homeIntro">Dehype softens persuasive shopping cues while keeping product facts and layout intact.</p>
         <article id="neutralize-card" class="neutralize-card">
-          <div class="card-meta"><span>Current page</span><span id="neutralize-state">Checking</span></div>
-          <h2 id="neutralize-heading">Checking the current page</h2>
-          <p id="neutralize-description">Dehype is looking for a supported product page.</p>
-          <label id="neutralize-ai-option" class="consent-row neutralize-ai-option" hidden><input id="neutralize-ai" type="checkbox"><span>Use AI to rewrite this product’s title and available short description. This sends that text to your saved AI provider.</span></label>
-          <button id="neutralize-button" class="primary-button hero-button" type="button" hidden>Neutralize this page</button>
+          <div class="card-meta"><span data-i18n="currentPage">Current page</span><span id="neutralize-state" data-i18n="stateChecking">Checking</span></div>
+          <h2 id="neutralize-heading" data-i18n="checkingHeading">Checking the current page</h2>
+          <p id="neutralize-description" data-i18n="checkingDescription">Dehype is looking for a supported product page.</p>
+          <label id="neutralize-ai-option" class="consent-row neutralize-ai-option" hidden><input id="neutralize-ai" type="checkbox"><span data-i18n="neutralizeAiOption">Use AI to rewrite this product’s title and available short description. This sends that text to your saved AI provider.</span></label>
+          <button id="neutralize-button" class="primary-button hero-button" type="button" data-i18n="neutralizeButton" hidden>Neutralize this page</button>
         </article>
-        <div class="section-heading"><span>Decision tools</span><span>Open a page</span></div>
+        <div class="section-heading"><span data-i18n="decisionTools">Decision tools</span><span data-i18n="openAPage">Open a page</span></div>
         <nav class="feature-list" aria-label="Decision tools">
-          <button class="feature-link" type="button" data-view-target="audit"><span class="feature-number">✓</span><span><strong>Promotion check</strong><small>See the terms behind a shopping offer</small></span><span aria-hidden="true">→</span></button>
-          <button class="feature-link" type="button" data-view-target="needs"><span class="feature-number">01</span><span><strong>User Need</strong><small>Budget, requirements and preferences</small></span><span aria-hidden="true">→</span></button>
-          <button id="compare-prices-button" class="feature-link" type="button"><span class="feature-number feature-yellow">02</span><span><strong>Price Comparing</strong><small>Price distribution and market range</small></span><span aria-hidden="true">→</span></button>
-          <a class="feature-link" href="./decisionReplay.html"><span class="feature-number feature-purple">03</span><span><strong>Analysis</strong><small>Decision replay and AI reflection</small></span><span aria-hidden="true">→</span></a>
+          <button class="feature-link" type="button" data-view-target="audit"><span class="feature-number">✓</span><span><strong data-i18n="featureAuditTitle">Promotion check</strong><small data-i18n="featureAuditHint">See the terms behind a shopping offer</small></span><span aria-hidden="true">→</span></button>
+          <button class="feature-link" type="button" data-view-target="needs"><span class="feature-number">01</span><span><strong data-i18n="featureNeedTitle">User Need</strong><small data-i18n="featureNeedHint">Budget, requirements and preferences</small></span><span aria-hidden="true">→</span></button>
+          <button id="compare-prices-button" class="feature-link" type="button"><span class="feature-number feature-yellow">02</span><span><strong data-i18n="featurePriceTitle">Price Comparing</strong><small data-i18n="featurePriceHint">Price distribution and market range</small></span><span aria-hidden="true">→</span></button>
+          <a class="feature-link" href="./decisionReplay.html"><span class="feature-number feature-purple">03</span><span><strong data-i18n="featureReplayTitle">Analysis</strong><small data-i18n="featureReplayHint">Decision replay and AI reflection</small></span><span aria-hidden="true">→</span></a>
         </nav>
-        <button id="ai-setup-notice" class="ai-setup-notice" type="button" data-view-target="settings" hidden><span class="notice-dot" aria-hidden="true"></span><span><strong>Connect an AI provider</strong><small>Enable Need Match and Analysis</small></span><span aria-hidden="true">→</span></button>
-        <button id="settings-link" class="settings-link" type="button" data-view-target="settings"><span>AI settings</span><span id="settings-summary">Not configured →</span></button>
+        <button id="ai-setup-notice" class="ai-setup-notice" type="button" data-view-target="settings" hidden><span class="notice-dot" aria-hidden="true"></span><span><strong data-i18n="aiNoticeTitle">Connect an AI provider</strong><small data-i18n="aiNoticeHint">Optional: AI-assisted Need Match and replay analysis</small></span><span aria-hidden="true">→</span></button>
+        <button id="settings-link" class="settings-link" type="button" data-view-target="settings"><span data-i18n="aiSettings">AI settings</span><span id="settings-summary">Not configured →</span></button>
       </section>
 
       <section class="view" data-view="audit" hidden>
         <header class="page-header">
-          <button class="back-button" type="button" data-view-target="home">← Back</button>
-          <h1>Check a <em>promotion</em></h1>
+          <button class="back-button" type="button" data-view-target="home" data-i18n="back">← Back</button>
+          <h1><span data-i18n="auditTitle1">Check a </span><em data-i18n="auditTitle2">promotion</em></h1>
           <p class="intro">檢查 Temu、蝦皮、momo 或 PChome 24h 商品頁，也可貼上活動條款。</p>
         </header>
         <div class="content-panel audit-controls">
-          <label for="audit-source">Source to check</label>
+          <label for="audit-source" data-i18n="auditSource">Source to check</label>
           <select id="audit-source">
             <option value="live">目前的商品頁</option>
-            <option value="paste">Paste promotion text</option>
+            <option value="paste" data-i18n="auditPaste">Paste promotion text</option>
             <option value="paste-shopee">貼上蝦皮條款</option>
             <option value="paste-momo">貼上 momo 條款</option>
             <option value="paste-pchome">貼上 PChome 24h 條款</option>
@@ -55,44 +55,44 @@
             <option value="nuancedCoupon">Sample · Coupon eligibility wording</option>
           </select>
           <div id="audit-paste" hidden>
-            <label class="text-field"><span>Offer wording</span><textarea id="audit-paste-text" rows="5" maxlength="4100" aria-describedby="audit-paste-note"></textarea></label>
+            <label class="text-field"><span data-i18n="auditOfferWording">Offer wording</span><textarea id="audit-paste-text" rows="5" maxlength="4100" aria-describedby="audit-paste-note"></textarea></label>
             <p id="audit-paste-note">每行放一筆優惠與條款。請勿貼入帳號、地址、優惠券序號或結帳個資。</p>
           </div>
-          <label class="consent-row" id="audit-example-controls" hidden><input id="audit-example" type="checkbox"><span>Use a simulated AI response to compare results offline.</span></label>
-          <label class="consent-row"><input id="audit-ai" type="checkbox"><span>For this check, send extracted or pasted promotion phrases to my configured AI provider to identify offer types and quote eligibility terms.</span></label>
-          <button id="audit-run" class="primary-button full-button" type="button">Check promotion</button>
+          <label class="consent-row" id="audit-example-controls" hidden><input id="audit-example" type="checkbox"><span data-i18n="auditExample">Use a simulated AI response to compare results offline.</span></label>
+          <label class="consent-row"><input id="audit-ai" type="checkbox"><span data-i18n="auditAiConsent">For this check, send extracted or pasted promotion phrases to my configured AI provider to identify offer types and quote eligibility terms.</span></label>
+          <button id="audit-run" class="primary-button full-button" type="button" data-i18n="auditRun">Check promotion</button>
         </div>
         <p id="audit-status" class="intro" role="status" aria-live="polite"></p>
         <div id="audit-results" class="audit-results"></div>
-        <button id="audit-download" class="secondary-button full-button" type="button" hidden>Download report (.txt)</button>
+        <button id="audit-download" class="secondary-button full-button" type="button" data-i18n="auditDownload" hidden>Download report (.txt)</button>
       </section>
 
       <section id="needs-view" class="view" data-view="needs" hidden>
-        <header class="page-header"><button class="back-button" type="button" data-view-target="home">← Back</button><p class="eyebrow"><span>01</span> / User Need</p><h1>Keep your original<br><em>intent visible.</em></h1><p class="intro">Save the budget and product criteria you meant to follow.</p></header>
+        <header class="page-header"><button class="back-button" type="button" data-view-target="home" data-i18n="back">← Back</button><p class="eyebrow"><span>01</span> / <span data-i18n="needsEyebrow">User Need</span></p><h1><span data-i18n="needsTitle1">Keep your original</span><br><em data-i18n="needsTitle2">intent visible.</em></h1><p class="intro" data-i18n="needsIntro">Save the budget and product criteria you meant to follow.</p></header>
         <form id="user-need-form">
           <fieldset id="user-need-fields">
-            <legend class="section-title">Preferences</legend>
-            <p class="storage-note">Choose the currency of your budget. Prices in another currency need a separate check.</p>
-            <label class="text-field"><span>Budget currency</span><select id="budget-currency" name="budgetCurrency">
-              <option value="">Choose currency</option>
+            <legend class="section-title" data-i18n="preferences">Preferences</legend>
+            <p class="storage-note" data-i18n="budgetCurrencyNote">Choose the currency of your budget. Prices in another currency need a separate check.</p>
+            <label class="text-field"><span data-i18n="budgetCurrency">Budget currency</span><select id="budget-currency" name="budgetCurrency">
+              <option value="" data-i18n="chooseCurrency">Choose currency</option>
               <option value="TWD">TWD · New Taiwan dollar</option><option value="USD">USD · US dollar</option>
               <option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option>
               <option value="NZD">NZD · New Zealand dollar</option><option value="EUR">EUR · Euro</option>
               <option value="GBP">GBP · British pound</option><option value="JPY">JPY · Japanese yen</option>
             </select></label>
-            <div class="budget-grid"><label><span>Minimum budget</span><input id="min-budget" name="minBudget" type="number" min="0" step="any" inputmode="decimal" placeholder="Not set"></label><label><span>Maximum budget</span><input id="max-budget" name="maxBudget" type="number" min="0" step="any" inputmode="decimal" placeholder="Not set"></label></div>
-            <label class="text-field"><span>Must have</span><textarea id="must-have" name="mustHave" rows="4" placeholder="One requirement per line"></textarea></label>
-            <label class="text-field"><span>Nice to have</span><textarea id="nice-to-have" name="niceToHave" rows="4" placeholder="One preference per line"></textarea></label>
-            <label class="text-field"><span>Exclude</span><textarea id="exclude" name="exclude" rows="4" placeholder="One exclusion per line"></textarea></label>
+            <div class="budget-grid"><label><span data-i18n="minBudget">Minimum budget</span><input id="min-budget" data-i18n-attr="placeholder:notSet" name="minBudget" type="number" min="0" step="any" inputmode="decimal" placeholder="Not set"></label><label><span data-i18n="maxBudget">Maximum budget</span><input id="max-budget" data-i18n-attr="placeholder:notSet" name="maxBudget" type="number" min="0" step="any" inputmode="decimal" placeholder="Not set"></label></div>
+            <label class="text-field"><span data-i18n="mustHave">Must have</span><textarea id="must-have" data-i18n-attr="placeholder:onePerLineRequirement" name="mustHave" rows="4" placeholder="One requirement per line"></textarea></label>
+            <label class="text-field"><span data-i18n="niceToHave">Nice to have</span><textarea id="nice-to-have" data-i18n-attr="placeholder:onePerLinePreference" name="niceToHave" rows="4" placeholder="One preference per line"></textarea></label>
+            <label class="text-field"><span data-i18n="exclude">Exclude</span><textarea id="exclude" data-i18n-attr="placeholder:onePerLineExclusion" name="exclude" rows="4" placeholder="One exclusion per line"></textarea></label>
           </fieldset>
-          <div class="actions"><button id="save-button" class="primary-button" type="submit">Save</button><button id="edit-button" class="secondary-button" type="button" disabled hidden>Edit</button><button id="reset-button" class="quiet-danger-button" type="button">Reset</button></div>
+          <div class="actions"><button id="save-button" class="primary-button" type="submit" data-i18n="save">Save</button><button id="edit-button" class="secondary-button" type="button" data-i18n="edit" disabled hidden>Edit</button><button id="reset-button" class="quiet-danger-button" type="button" data-i18n="reset">Reset</button></div>
         </form>
         <section id="summary-section" class="content-panel summary-section" aria-labelledby="summary-heading" hidden>
-          <div class="summary-header"><h2 id="summary-heading">Current intent</h2><span id="summary-state">Saved</span></div>
-          <dl class="budget-summary"><div><dt>Minimum</dt><dd id="summary-min-budget">Not set</dd></div><div><dt>Maximum</dt><dd id="summary-max-budget">Not set</dd></div></dl>
-          <div class="summary-list"><h3>Must have</h3><ul id="summary-must-have"></ul></div><div class="summary-list"><h3>Nice to have</h3><ul id="summary-nice-to-have"></ul></div><div class="summary-list exclude-list"><h3>Exclude</h3><ul id="summary-exclude"></ul></div>
+          <div class="summary-header"><h2 id="summary-heading" data-i18n="currentIntent">Current intent</h2><span id="summary-state" data-i18n="saved">Saved</span></div>
+          <dl class="budget-summary"><div><dt data-i18n="minimum">Minimum</dt><dd id="summary-min-budget">Not set</dd></div><div><dt data-i18n="maximum">Maximum</dt><dd id="summary-max-budget">Not set</dd></div></dl>
+          <div class="summary-list"><h3 data-i18n="mustHave">Must have</h3><ul id="summary-must-have"></ul></div><div class="summary-list"><h3 data-i18n="niceToHave">Nice to have</h3><ul id="summary-nice-to-have"></ul></div><div class="summary-list exclude-list"><h3 data-i18n="exclude">Exclude</h3><ul id="summary-exclude"></ul></div>
         </section>
-        <section id="need-match-section" class="content-panel need-match-section" aria-labelledby="need-match-heading" hidden><div class="need-match-header"><h2 id="need-match-heading">Need Match</h2><span id="need-match-status" class="match-badge">Analyzing</span></div><p id="need-match-product" class="need-match-product"></p><p id="need-match-explanation" class="need-match-explanation"></p><div id="need-match-details" class="need-match-details"></div>
+        <section id="need-match-section" class="content-panel need-match-section" aria-labelledby="need-match-heading" hidden><div class="need-match-header"><h2 id="need-match-heading" data-i18n="needMatch">Need Match</h2><span id="need-match-status" class="match-badge">Analyzing</span></div><p id="need-match-product" class="need-match-product"></p><p id="need-match-explanation" class="need-match-explanation"></p><div id="need-match-details" class="need-match-details"></div>
           <div id="exchange-comparison" hidden>
             <button id="exchange-compare" class="secondary-button full-button" type="button">換算後比對</button>
             <p id="exchange-status" class="storage-note" role="status" aria-live="polite"></p>
@@ -101,21 +101,35 @@
       </section>
 
       <section id="prices-view" class="view" data-view="prices" hidden>
-        <header class="page-header"><button id="return-to-needs" class="back-button" type="button" data-view-target="home">← Back</button><p class="eyebrow"><span>02</span> / Price Comparing</p><h1>See the market.<br><em>Not the markdown.</em></h1><p id="price-status" class="intro price-status" role="status" aria-live="polite">Comparing prices...</p></header>
+        <header class="page-header"><button id="return-to-needs" class="back-button" type="button" data-view-target="home" data-i18n="back">← Back</button><p class="eyebrow"><span>02</span> / <span data-i18n="pricesEyebrow">Price Comparing</span></p><h1><span data-i18n="pricesTitle1">See the market.</span><br><em data-i18n="pricesTitle2">Not the markdown.</em></h1><p id="price-status" class="intro price-status" role="status" aria-live="polite">Comparing prices...</p></header>
         <a id="price-official-search" class="price-official-search" target="_blank" rel="noopener noreferrer" hidden>開啟官方搜尋頁 ↗</a>
-        <section id="price-comparison-section" class="content-panel price-comparison-section"><div class="price-chart-heading"><span>Price distribution</span><span id="price-budget-label"></span></div><div class="price-chart-frame"><div class="price-axis-y">Products</div><div id="price-chart" class="price-chart" aria-label="Price distribution histogram"></div><div class="price-axis-x">Price range</div></div><div class="price-summary-heading">Price statistics</div><div class="price-summary-grid"><div><span>Minimum</span><strong id="price-min">—</strong></div><div><span>Median</span><strong id="price-median">—</strong></div><div><span>Maximum</span><strong id="price-max">—</strong></div></div><button id="refresh-prices-button" class="secondary-button full-button" type="button">Compare again</button></section>
+        <section id="price-comparison-section" class="content-panel price-comparison-section"><div class="price-chart-heading"><span data-i18n="priceDistribution">Price distribution</span><span id="price-budget-label"></span></div><div class="price-chart-frame"><div class="price-axis-y" data-i18n="products">Products</div><div id="price-chart" class="price-chart" aria-label="Price distribution histogram"></div><div class="price-axis-x" data-i18n="priceRange">Price range</div></div><div class="price-summary-heading" data-i18n="priceStatistics">Price statistics</div><div class="price-summary-grid"><div><span data-i18n="minimum">Minimum</span><strong id="price-min">—</strong></div><div><span data-i18n="median">Median</span><strong id="price-median">—</strong></div><div><span data-i18n="maximum">Maximum</span><strong id="price-max">—</strong></div></div><button id="refresh-prices-button" class="secondary-button full-button" type="button" data-i18n="compareAgain">Compare again</button></section>
         <ul id="price-listings" class="content-panel price-listings" aria-label="比價商品範例" hidden></ul>
       </section>
 
       <section id="settings-view" class="view" data-view="settings" hidden>
-        <header class="page-header"><button class="back-button" type="button" data-view-target="home">← Back</button><p class="eyebrow"><span>04</span> / Settings</p><h1>Choose your<br><em>quiet assistant.</em></h1><p class="intro">AI is optional. Structural cleanup remains available without it.</p></header>
-        <form id="settings-form" class="content-panel settings-form"><label><span>AI provider</span><select id="provider" name="provider"><option value="openai">ChatGPT / OpenAI</option><option value="gemini">Gemini</option><option value="claude">Claude</option></select></label><label><span>Model</span><input id="model" name="model" type="text" autocomplete="off" value="gpt-4.1-mini"></label><label><span>API key</span><input id="api-key" name="apiKey" type="password" autocomplete="off" placeholder="Enter your API key"></label><label class="consent-row"><input id="remote-consent" type="checkbox"><span>Allow the selected provider to receive product details for Neutralize, product details and your saved needs for Need Match on Temu, or shopping-session data when you request Decision Replay analysis in Gemini. Promotion check asks separately before sending offer phrases.</span></label>
-          <label class="consent-row"><input id="taiwan-need-ai-consent" type="checkbox"><span>Use automatic AI Need Match on Shopee Taiwan, momo, and PChome 24h. This sends the visible title, selected option, available short description, and your saved product criteria to the selected provider. Budget matching stays on this device.</span></label>
-          <label class="consent-row"><input id="us-need-ai-consent" type="checkbox"><span>Use automatic AI Need Match on Amazon and eBay. This sends available product wording, the selected option, and your saved product criteria to the selected provider. Budget matching stays on this device.</span></label>
-          <button id="save-settings-button" class="primary-button full-button" type="submit">Save settings</button><p class="storage-note">Settings stay in this Chrome profile.</p></form>
+        <header class="page-header"><button class="back-button" type="button" data-view-target="home" data-i18n="back">← Back</button><p class="eyebrow"><span>04</span> / <span data-i18n="settingsEyebrow">Settings</span></p><h1><span data-i18n="settingsTitle1">Choose your</span><br><em data-i18n="settingsTitle2">quiet assistant.</em></h1><p class="intro" data-i18n="settingsIntro">AI is optional. Structural cleanup remains available without it.</p></header>
+        <form id="settings-form" class="content-panel settings-form"><label><span data-i18n="aiProvider">AI provider</span><select id="provider" name="provider"><option value="openai">ChatGPT / OpenAI</option><option value="gemini">Gemini</option><option value="claude">Claude</option></select></label><label><span data-i18n="model">Model</span><input id="model" name="model" type="text" autocomplete="off" value="gpt-4.1-mini"></label><label><span data-i18n="apiKey">API key</span><input id="api-key" name="apiKey" type="password" autocomplete="off" placeholder="Enter your API key" data-i18n-attr="placeholder:apiKeyPlaceholder"></label><label class="consent-row"><input id="remote-consent" type="checkbox"><span data-i18n="remoteConsent">Allow the selected provider to receive product details for Neutralize, the product title, description and your saved criteria (not your budget) for Need Match on Temu, or shopping-session data when you request Decision Replay analysis in Gemini. Promotion check asks separately before sending offer phrases.</span></label>
+          <label class="consent-row"><input id="taiwan-need-ai-consent" type="checkbox"><span data-i18n="taiwanNeedConsent">Use automatic AI Need Match on Shopee Taiwan, momo, and PChome 24h. This sends the visible title, selected option, available short description, and your saved product criteria to the selected provider. Budget matching stays on this device.</span></label>
+          <label class="consent-row"><input id="us-need-ai-consent" type="checkbox"><span data-i18n="usNeedConsent">Use automatic AI Need Match on Amazon and eBay. This sends available product wording, the selected option, and your saved product criteria to the selected provider. Budget matching stays on this device.</span></label>
+          <button id="save-settings-button" class="primary-button full-button" type="submit" data-i18n="saveSettings">Save settings</button><p class="storage-note" data-i18n="settingsKeyStorage">Your API key is stored unencrypted in this Chrome profile’s extension storage. It is sent only to the provider you choose.</p></form>
+        <section id="data-controls" class="content-panel data-controls" aria-labelledby="data-heading">
+          <h2 id="data-heading" class="section-title" data-i18n="dataHeading">Your data on this device</h2>
+          <ul class="data-facts">
+            <li data-i18n="dataFactKey">AI settings and your API key are kept in chrome.storage.local, without encryption. Anyone with access to this Chrome profile can read them. Dehype sends the key only to the AI provider you selected, and only for features you consented to.</li>
+            <li data-i18n="dataFactLocal">User Need, Need Match results and Decision Replay also stay in this browser. Replay keeps at most 500 events and deletes events older than 30 days.</li>
+            <li data-i18n="dataFactNetwork">Dehype has no account, analytics or telemetry. The only other request is the public USD/TWD exchange rate, which carries no shopping data.</li>
+          </ul>
+          <button id="clear-data-button" class="quiet-danger-button full-button" type="button" data-i18n="clearData">Clear all local data</button>
+          <div id="clear-data-confirm" class="clear-data-confirm" role="group" aria-labelledby="clear-data-warning" hidden>
+            <p id="clear-data-warning" data-i18n="clearDataWarning">This deletes your API key, AI settings, User Need, Need Match results and Decision Replay from this browser, and removes AI provider access. It cannot be undone.</p>
+            <div class="actions"><button id="clear-data-confirm-button" class="quiet-danger-button" type="button" data-i18n="clearDataConfirm">Delete everything</button><button id="clear-data-cancel" class="secondary-button" type="button" data-i18n="cancel">Cancel</button></div>
+          </div>
+          <p id="clear-data-status" class="storage-note" role="status" aria-live="polite"></p>
+        </section>
       </section>
     </main>
-    <footer id="status" role="status" aria-live="polite">Loading Dehype...</footer>
+    <footer id="status" role="status" aria-live="polite" data-i18n="loading">Loading Dehype...</footer>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

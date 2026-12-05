@@ -1,0 +1,584 @@
+{
+  "appName": {
+    "message": "Dehype: Shop Without the Hype",
+    "description": "Extension name in Chrome and the Web Store (max 75 chars)."
+  },
+  "appShortName": {
+    "message": "Dehype"
+  },
+  "appDescription": {
+    "message": "Softens countdowns, scarcity and promo pressure on shopping pages, and checks offers, prices and your budget on this device.",
+    "description": "Extension description (max 132 chars)."
+  },
+  "actionTitle": {
+    "message": "Open Dehype",
+    "description": "Toolbar button tooltip."
+  },
+  "localeTag": {
+    "message": "en"
+  },
+  "brandHome": {
+    "message": "Dehype home"
+  },
+  "homeEyebrow": {
+    "message": "Quiet buying assistant"
+  },
+  "homeTitle1": {
+    "message": "Keep the product."
+  },
+  "homeTitle2": {
+    "message": "Lose the pressure."
+  },
+  "homeIntro": {
+    "message": "Dehype softens persuasive shopping cues while keeping product facts and layout intact."
+  },
+  "currentPage": {
+    "message": "Current page"
+  },
+  "stateChecking": {
+    "message": "Checking"
+  },
+  "checkingHeading": {
+    "message": "Checking the current page"
+  },
+  "checkingDescription": {
+    "message": "Dehype is looking for a supported product page."
+  },
+  "neutralizeAiOption": {
+    "message": "Use AI to rewrite this product’s title and available short description. This sends that text to your saved AI provider."
+  },
+  "neutralizeButton": {
+    "message": "Neutralize this page"
+  },
+  "decisionTools": {
+    "message": "Decision tools"
+  },
+  "openAPage": {
+    "message": "Open a page"
+  },
+  "featureAuditTitle": {
+    "message": "Promotion check"
+  },
+  "featureAuditHint": {
+    "message": "See the terms behind a shopping offer"
+  },
+  "featureNeedTitle": {
+    "message": "User Need"
+  },
+  "featureNeedHint": {
+    "message": "Budget, requirements and preferences"
+  },
+  "featurePriceTitle": {
+    "message": "Price Comparing"
+  },
+  "featurePriceHint": {
+    "message": "Price distribution and market range"
+  },
+  "featureReplayTitle": {
+    "message": "Analysis"
+  },
+  "featureReplayHint": {
+    "message": "Decision replay and AI reflection"
+  },
+  "aiNoticeTitle": {
+    "message": "Connect an AI provider"
+  },
+  "aiNoticeHint": {
+    "message": "Optional: AI-assisted Need Match and replay analysis"
+  },
+  "aiSettings": {
+    "message": "AI settings"
+  },
+  "notConfigured": {
+    "message": "Not configured →"
+  },
+  "connectedSummary": {
+    "message": "{0} · Connected →"
+  },
+  "back": {
+    "message": "← Back"
+  },
+  "auditTitle1": {
+    "message": "Check a "
+  },
+  "auditTitle2": {
+    "message": "promotion"
+  },
+  "auditSource": {
+    "message": "Source to check"
+  },
+  "auditPaste": {
+    "message": "Paste promotion text"
+  },
+  "auditOfferWording": {
+    "message": "Offer wording"
+  },
+  "auditExample": {
+    "message": "Use a simulated AI response to compare results offline."
+  },
+  "auditAiConsent": {
+    "message": "For this check, send extracted or pasted promotion phrases to my configured AI provider to identify offer types and quote eligibility terms."
+  },
+  "auditRun": {
+    "message": "Check promotion"
+  },
+  "auditDownload": {
+    "message": "Download report (.txt)"
+  },
+  "needsEyebrow": {
+    "message": "User Need"
+  },
+  "needsTitle1": {
+    "message": "Keep your original"
+  },
+  "needsTitle2": {
+    "message": "intent visible."
+  },
+  "needsIntro": {
+    "message": "Save the budget and product criteria you meant to follow."
+  },
+  "preferences": {
+    "message": "Preferences"
+  },
+  "budgetCurrencyNote": {
+    "message": "Choose the currency of your budget. Prices in another currency need a separate check."
+  },
+  "budgetCurrency": {
+    "message": "Budget currency"
+  },
+  "chooseCurrency": {
+    "message": "Choose currency"
+  },
+  "minBudget": {
+    "message": "Minimum budget"
+  },
+  "maxBudget": {
+    "message": "Maximum budget"
+  },
+  "notSet": {
+    "message": "Not set"
+  },
+  "mustHave": {
+    "message": "Must have"
+  },
+  "niceToHave": {
+    "message": "Nice to have"
+  },
+  "exclude": {
+    "message": "Exclude"
+  },
+  "onePerLineRequirement": {
+    "message": "One requirement per line"
+  },
+  "onePerLinePreference": {
+    "message": "One preference per line"
+  },
+  "onePerLineExclusion": {
+    "message": "One exclusion per line"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "currentIntent": {
+    "message": "Current intent"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "minimum": {
+    "message": "Minimum"
+  },
+  "maximum": {
+    "message": "Maximum"
+  },
+  "median": {
+    "message": "Median"
+  },
+  "needMatch": {
+    "message": "Need Match"
+  },
+  "budget": {
+    "message": "Budget"
+  },
+  "pricesEyebrow": {
+    "message": "Price Comparing"
+  },
+  "pricesTitle1": {
+    "message": "See the market."
+  },
+  "pricesTitle2": {
+    "message": "Not the markdown."
+  },
+  "comparingPrices": {
+    "message": "Comparing prices..."
+  },
+  "priceDistribution": {
+    "message": "Price distribution"
+  },
+  "products": {
+    "message": "Products"
+  },
+  "priceRange": {
+    "message": "Price range"
+  },
+  "priceStatistics": {
+    "message": "Price statistics"
+  },
+  "compareAgain": {
+    "message": "Compare again"
+  },
+  "settingsEyebrow": {
+    "message": "Settings"
+  },
+  "settingsTitle1": {
+    "message": "Choose your"
+  },
+  "settingsTitle2": {
+    "message": "quiet assistant."
+  },
+  "settingsIntro": {
+    "message": "AI is optional. Structural cleanup remains available without it."
+  },
+  "aiProvider": {
+    "message": "AI provider"
+  },
+  "model": {
+    "message": "Model"
+  },
+  "apiKey": {
+    "message": "API key"
+  },
+  "apiKeyPlaceholder": {
+    "message": "Enter your API key"
+  },
+  "remoteConsent": {
+    "message": "Allow the selected provider to receive product details for Neutralize, the product title, description and your saved criteria (not your budget) for Need Match on Temu, or shopping-session data when you request Decision Replay analysis in Gemini. Promotion check asks separately before sending offer phrases."
+  },
+  "taiwanNeedConsent": {
+    "message": "Use automatic AI Need Match on Shopee Taiwan, momo, and PChome 24h. This sends the visible title, selected option, available short description, and your saved product criteria to the selected provider. Budget matching stays on this device."
+  },
+  "usNeedConsent": {
+    "message": "Use automatic AI Need Match on Amazon and eBay. This sends available product wording, the selected option, and your saved product criteria to the selected provider. Budget matching stays on this device."
+  },
+  "saveSettings": {
+    "message": "Save settings"
+  },
+  "settingsKeyStorage": {
+    "message": "Your API key is stored unencrypted in this Chrome profile’s extension storage. It is sent only to the provider you choose."
+  },
+  "dataHeading": {
+    "message": "Your data on this device"
+  },
+  "dataFactKey": {
+    "message": "AI settings and your API key are kept in chrome.storage.local, without encryption. Anyone with access to this Chrome profile can read them. Dehype sends the key only to the AI provider you selected, and only for features you consented to."
+  },
+  "dataFactLocal": {
+    "message": "User Need, Need Match results and Decision Replay also stay in this browser. Replay keeps at most 500 events and deletes events older than 30 days."
+  },
+  "dataFactNetwork": {
+    "message": "Dehype has no account, analytics or telemetry. The only other request is the public USD/TWD exchange rate, which carries no shopping data."
+  },
+  "clearData": {
+    "message": "Clear all local data"
+  },
+  "clearDataWarning": {
+    "message": "This deletes your API key, AI settings, User Need, Need Match results and Decision Replay from this browser, and removes AI provider access. It cannot be undone."
+  },
+  "clearDataConfirm": {
+    "message": "Delete everything"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "dataCleared": {
+    "message": "All Dehype data was deleted from this browser."
+  },
+  "dataClearedPermissionsKept": {
+    "message": "All Dehype data was deleted. Remove AI provider access in chrome://extensions if it is still listed."
+  },
+  "dataClearFailed": {
+    "message": "Could not delete local data."
+  },
+  "loading": {
+    "message": "Loading Dehype..."
+  },
+  "statusEditingNeeds": {
+    "message": "Editing user needs."
+  },
+  "statusNeedsSaved": {
+    "message": "User needs saved in this browser."
+  },
+  "statusNeedsReset": {
+    "message": "User needs reset."
+  },
+  "statusReady": {
+    "message": "Dehype is ready."
+  },
+  "stateUnavailable": {
+    "message": "Unavailable"
+  },
+  "openSupportedHeading": {
+    "message": "Open a supported product"
+  },
+  "openSupportedDescription": {
+    "message": "Open a product on Temu, Shopee Taiwan, momo, PChome 24h, Amazon.com, or eBay.com."
+  },
+  "statusRestoring": {
+    "message": "Restoring the original page..."
+  },
+  "statusNeutralizing": {
+    "message": "Neutralizing the current page..."
+  },
+  "statusRestored": {
+    "message": "Original product page restored."
+  },
+  "statusSettingsSaved": {
+    "message": "AI settings saved in this browser."
+  },
+  "errorConsentRequired": {
+    "message": "Confirm consent before enabling AI analysis."
+  },
+  "errorProviderDenied": {
+    "message": "Provider access was not granted. Structural cleanup remains available."
+  },
+  "statusAnalyzing": {
+    "message": "Analyzing"
+  },
+  "needMatchComparing": {
+    "message": "Comparing this product with your saved needs..."
+  },
+  "statusError": {
+    "message": "Error"
+  },
+  "sourceModel": {
+    "message": "AI-assisted"
+  },
+  "sourceLocal": {
+    "message": "On-device"
+  },
+  "match_matched": {
+    "message": "matched"
+  },
+  "match_mismatched": {
+    "message": "mismatched"
+  },
+  "match_unknown": {
+    "message": "unknown"
+  },
+  "errorOpenProductFirst": {
+    "message": "Open a supported product page first."
+  },
+  "replayTitle1": {
+    "message": "Review your"
+  },
+  "replayTitle2": {
+    "message": "decision path."
+  },
+  "replayLoadingSession": {
+    "message": "Loading session..."
+  },
+  "replayIntentLabel": {
+    "message": "User Need"
+  },
+  "replayIntentHeading": {
+    "message": "Original purchase intent"
+  },
+  "replayLoadingNeeds": {
+    "message": "Loading saved needs..."
+  },
+  "replayEditNeed": {
+    "message": "Edit User Need"
+  },
+  "replayDeterministic": {
+    "message": "Deterministic replay"
+  },
+  "replayWhatHappened": {
+    "message": "What happened"
+  },
+  "replayAttentionShare": {
+    "message": "Attention Share"
+  },
+  "replayJourney": {
+    "message": "Decision Journey"
+  },
+  "replayPricePath": {
+    "message": "Price Path"
+  },
+  "replaySignals": {
+    "message": "Persuasion Signals Encountered"
+  },
+  "replaySequence": {
+    "message": "Sequence"
+  },
+  "replayTimeline": {
+    "message": "Timeline"
+  },
+  "replaySnapshot": {
+    "message": "Snapshot"
+  },
+  "replayProductsViewed": {
+    "message": "Products Viewed"
+  },
+  "replayOptionalAi": {
+    "message": "Optional AI reflection"
+  },
+  "replayMeaning": {
+    "message": "What might this mean?"
+  },
+  "replayGeminiNote": {
+    "message": "With remote consent enabled, this sends the current replay summary to Gemini."
+  },
+  "replayAnalyze": {
+    "message": "Analyze with Gemini"
+  },
+  "replayOpenSettings": {
+    "message": "Open AI settings"
+  },
+  "replayFooter": {
+    "message": "Decision activity stays in this browser. Events older than 30 days are removed."
+  },
+  "replayAnalyzing": {
+    "message": "Analyzing the local replay..."
+  },
+  "replayAnalysisNotStarted": {
+    "message": "Replay analysis could not be started."
+  },
+  "replayMeta": {
+    "message": "{0} events · started {1}"
+  },
+  "replayNoActivity": {
+    "message": "No product activity yet."
+  },
+  "replayRevisited": {
+    "message": "Revisited"
+  },
+  "replayViewing": {
+    "message": "Viewing"
+  },
+  "replayViewed": {
+    "message": "Viewed"
+  },
+  "replaySession": {
+    "message": "Session"
+  },
+  "replayUnderBudget": {
+    "message": "{0} under budget"
+  },
+  "replayOverBudget": {
+    "message": "{0} over budget"
+  },
+  "replayBudgetUnavailable": {
+    "message": "Budget alignment unavailable"
+  },
+  "replayNoBudget": {
+    "message": "No budget recorded"
+  },
+  "kpiProducts": {
+    "message": "Products explored"
+  },
+  "kpiDecisionTime": {
+    "message": "Decision time"
+  },
+  "kpiComparisons": {
+    "message": "Comparisons"
+  },
+  "kpiRevisits": {
+    "message": "Revisits"
+  },
+  "kpiLastClick": {
+    "message": "Last cart or buy click"
+  },
+  "kpiBudget": {
+    "message": "Budget alignment"
+  },
+  "replayNoViews": {
+    "message": "No completed product views yet."
+  },
+  "replayNoJourney": {
+    "message": "No product journey yet."
+  },
+  "unknown": {
+    "message": "Unknown"
+  },
+  "replayNoPricePath": {
+    "message": "Price path unavailable."
+  },
+  "replayNoSignals": {
+    "message": "No persuasion signals recorded."
+  },
+  "replayNoIntent": {
+    "message": "No saved purchase intent yet."
+  },
+  "replayIntentOne": {
+    "message": "{0} · 1 saved criterion"
+  },
+  "replayIntentMany": {
+    "message": "{0} · {1} saved criteria"
+  },
+  "budgetNotSet": {
+    "message": "Budget not set"
+  },
+  "budgetChooseCurrency": {
+    "message": "Choose your saved budget currency in User Need"
+  },
+  "budgetUpTo": {
+    "message": "Budget up to {0}"
+  },
+  "budgetFrom": {
+    "message": "Budget from {0}"
+  },
+  "budgetRange": {
+    "message": "Budget {0}–{1}"
+  },
+  "replayNoProducts": {
+    "message": "No products viewed yet."
+  },
+  "replayAnalysisUnavailable": {
+    "message": "Analysis unavailable. Replay collection continues."
+  },
+  "analysisWhatHappened": {
+    "message": "What happened"
+  },
+  "analysisJourney": {
+    "message": "Journey insights"
+  },
+  "analysisAttention": {
+    "message": "Attention insights"
+  },
+  "analysisInfluence": {
+    "message": "Potential influence"
+  },
+  "analysisReflection": {
+    "message": "Reflection"
+  },
+  "analysisUncertainty": {
+    "message": "Uncertainty"
+  },
+  "analysisNoSignal": {
+    "message": "No signal recorded."
+  },
+  "actionProductLink": {
+    "message": "Product link clicked"
+  },
+  "actionAddToCart": {
+    "message": "Add to cart clicked"
+  },
+  "actionRemove": {
+    "message": "Remove clicked"
+  },
+  "actionCheckout": {
+    "message": "Buy or checkout clicked"
+  },
+  "actionVariant": {
+    "message": "Variant changed"
+  },
+  "actionClicked": {
+    "message": "Clicked"
+  }
+}

@@ -19,22 +19,18 @@ import {
   type NeedMatchAnalysisState,
   type NeedMatchItem,
   type NeedMatchResult,
-  type NeedMatchStatus,
 } from "../shared/needMatch.js";
 import { summarizeTaiwanNeedMatch, TAIWAN_NEED_MATCH_GET, TAIWAN_NEED_MATCH_UPDATED, type TaiwanNeedMatchView } from "../shared/taiwanNeedMatch.js";
 import { isTaiwanPriceSearchPlan, readTaiwanSearchLocation, taiwanSearchProductLink, taiwanSearchUrl } from "../shared/taiwanPriceSearch.js";
-import { isRetailer, retailers } from "../shared/retailers.js";
+import { retailers } from "../shared/retailers.js";
 import { compareTaiwanPrices } from "./taiwanPriceComparison.js";
 import {
   createPriceBins,
-  isBinInBudget,
   parseMarketplacePrice,
   type ParsedPrice,
-  type PriceBin,
 } from "../shared/priceComparison.js";
 import { convertExchangePrice, fetchExchangeRate, isExchangeCurrency, type ExchangeCurrency } from "../shared/exchangeRates.js";
 import type {
-  GetPageStateResponse,
   PriceComparisonResult,
   RebuildCurrentProductResponse,
 } from "../shared/productInfo.js";
@@ -50,9 +46,15 @@ import {
 } from "./userNeed.js";
 
 import { bindPromotionAudit } from "./promotionAudit.js";
+import { errorMessage, isPageStateResponse, requiredElement } from "./dom.js";
+import { compactProductName, createAssessmentList, setMatchStatus } from "./needMatchView.js";
+import { budgetLabel, createPriceBars, formatPrice, isPriceComparisonError, isPriceComparisonResult } from "./priceComparisonView.js";
+import { initializeDataControls } from "./dataControls.js";
+import { localizeDocument, t } from "./i18n.js";
 import { productPageRetailer } from "../adapters/promotionPageAdapters";
 
 type ViewName = "home" | "needs" | "prices" | "settings" | "audit";
+localizeDocument();
 bindPromotionAudit();
 type StatusState = "neutral" | "success" | "error";
 
@@ -152,7 +154,7 @@ form.addEventListener("input", () => {
   if (!isEditing) return;
   try {
     readForm();
-    setStatus("Editing user needs.", "neutral");
+    setStatus(t("statusEditingNeeds", "Editing user needs."), "neutral");
   } catch (error) {
     setStatus(errorMessage(error), "error");
   }
@@ -168,7 +170,7 @@ form.addEventListener("submit", async (event) => {
     renderSummary(userNeed);
     setEditing(false);
     if (activeTaiwanTabId !== undefined) void initializeNeedMatchAnalysis();
-    setStatus("User needs saved in this browser.", "success");
+    setStatus(t("statusNeedsSaved", "User needs saved in this browser."), "success");
   } catch (error) {
     setStatus(errorMessage(error), "error");
   } finally {
@@ -183,7 +185,7 @@ editButton.addEventListener("click", () => {
   );
   setEditing(true);
   minBudgetInput.focus();
-  setStatus("Editing user needs.", "neutral");
+  setStatus(t("statusEditingNeeds", "Editing user needs."), "neutral");
 });
 
 resetButton.addEventListener("click", async () => {
@@ -199,7 +201,7 @@ resetButton.addEventListener("click", async () => {
     populateForm(empty);
     renderSummary(empty);
     setEditing(true);
-    setStatus("User needs reset.", "success");
+    setStatus(t("statusNeedsReset", "User needs reset."), "success");
   } catch (error) {
     setStatus(errorMessage(error), "error");
   } finally {
@@ -251,7 +253,24 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) void initializePageState();
 });
 
+initializeDataControls({
+  root: document,
+  storage: chrome.storage.local,
+  ...(globalThis.chrome?.permissions && { permissions: chrome.permissions }),
+  onCleared: () => void resetAfterLocalDataCleared(),
+});
+
 void initialize();
+
+async function resetAfterLocalDataCleared(): Promise<void> {
+  hideNeedMatchAnalysis();
+  apiKeyInput.value = "";
+  modelInput.value = defaultModelForProvider(providerInput.value);
+  consentInput.checked = false;
+  taiwanNeedConsentInput.checked = false;
+  usNeedConsentInput.checked = false;
+  await Promise.all([initializeUserNeed(), initializeSettings()]);
+}
 
 async function initialize(): Promise<void> {
   await Promise.all([
@@ -260,7 +279,7 @@ async function initialize(): Promise<void> {
     initializePageState(),
   ]);
   showView(initialView());
-  setStatus("Dehype is ready.", "neutral");
+  setStatus(t("statusReady", "Dehype is ready."), "neutral");
 }
 
 async function initializeUserNeed(): Promise<void> {
@@ -372,15 +391,15 @@ function setProductAvailability(
   comparePricesButton.disabled = !priceComparisonSupported;
   comparePricesButton.title = priceComparisonSupported ? "" : "Open a supported product or retailer search page.";
   if (availability === "checking") {
-    neutralizeState.textContent = "Checking";
-    neutralizeHeading.textContent = "Checking the current page";
-    neutralizeDescription.textContent = "Dehype is looking for a supported product page.";
+    neutralizeState.textContent = t("stateChecking", "Checking");
+    neutralizeHeading.textContent = t("checkingHeading", "Checking the current page");
+    neutralizeDescription.textContent = t("checkingDescription", "Dehype is looking for a supported product page.");
   } else if (availability === "unsupported") {
     isNeutralized = false;
     neutralizeCard.dataset.state = "unavailable";
-    neutralizeState.textContent = "Unavailable";
-    neutralizeHeading.textContent = "Open a supported product";
-    neutralizeDescription.textContent = "Open a product on Temu, Shopee Taiwan, momo, PChome 24h, Amazon.com, or eBay.com.";
+    neutralizeState.textContent = t("stateUnavailable", "Unavailable");
+    neutralizeHeading.textContent = t("openSupportedHeading", "Open a supported product");
+    neutralizeDescription.textContent = t("openSupportedDescription", "Open a product on Temu, Shopee Taiwan, momo, PChome 24h, Amazon.com, or eBay.com.");
   } else {
     setNeutralized(isNeutralized);
   }
@@ -388,12 +407,12 @@ function setProductAvailability(
 
 async function toggleNeutralize(): Promise<void> {
   setBusy(true);
-  setStatus(isNeutralized ? "Restoring the original page..." : "Neutralizing the current page...", "neutral");
+  setStatus(isNeutralized ? t("statusRestoring", "Restoring the original page...") : t("statusNeutralizing", "Neutralizing the current page..."), "neutral");
   try {
     if (isNeutralized) {
       await sendMessageToActiveTab(chrome.tabs, chrome.scripting, { type: "DEHYPE_RESTORE_CURRENT_PRODUCT" });
       setNeutralized(false);
-      setStatus("Original product page restored.", "success");
+      setStatus(t("statusRestored", "Original product page restored."), "success");
     } else {
       if (!localNeutralization) await saveCurrentSettings({ allowStructuralFallback: true });
       const useAiForTaiwanRetail = localNeutralization && neutralizeAi.checked;
@@ -443,7 +462,7 @@ async function submitSettings(event: SubmitEvent): Promise<void> {
   try {
     const settings = await saveCurrentSettings();
     renderSettingsSummary(settings);
-    setStatus("AI settings saved in this browser.", "success");
+    setStatus(t("statusSettingsSaved", "AI settings saved in this browser."), "success");
     showView("home");
   } catch (error) {
     setStatus(errorMessage(error), "error");
@@ -456,13 +475,13 @@ async function saveCurrentSettings({ allowStructuralFallback = false }: { allowS
   const base = { version: AI_SETTINGS_VERSION, state: "remote" as const, provider: providerInput.value, model: modelInput.value, apiKey: apiKeyInput.value };
   const hasCredentials = modelInput.value.trim().length > 0 && apiKeyInput.value.trim().length > 0;
   if (!consentInput.checked || !hasCredentials) {
-    if (!allowStructuralFallback) throw new Error("Confirm consent before enabling AI analysis.");
+    if (!allowStructuralFallback) throw new Error(t("errorConsentRequired", "Confirm consent before enabling AI analysis."));
     await revokeUnusedProviderPermissions(chrome.permissions);
     return saveAiSettings(chrome.storage.local, { ...base, state: "unconfigured" });
   }
   const granted = await requestProviderPermission(chrome.permissions, providerInput.value);
   if (!granted) {
-    if (!allowStructuralFallback) throw new Error("Provider access was not granted. Structural cleanup remains available.");
+    if (!allowStructuralFallback) throw new Error(t("errorProviderDenied", "Provider access was not granted. Structural cleanup remains available."));
     return saveAiSettings(chrome.storage.local, { ...base, state: "unconfigured" });
   }
   await revokeUnusedProviderPermissions(chrome.permissions, providerInput.value);
@@ -476,7 +495,7 @@ async function saveCurrentSettings({ allowStructuralFallback = false }: { allowS
 function renderSettingsSummary(settings: AiSettings): void {
   aiSetupNotice.hidden = settings.state === "remote";
   settingsLink.hidden = settings.state !== "remote";
-  settingsSummary.textContent = settings.state === "remote" ? `${providerLabel(settings.provider)} · Connected →` : "Not configured →";
+  settingsSummary.textContent = settings.state === "remote" ? t("connectedSummary", "{0} · Connected →", providerLabel(settings.provider)) : t("notConfigured", "Not configured →");
 }
 
 function providerLabel(provider: string): string {
@@ -540,7 +559,7 @@ function renderList(target: HTMLUListElement, items: string[]): void {
   if (items.length === 0) {
     const item = document.createElement("li");
     item.className = "empty-value";
-    item.textContent = "Not set";
+    item.textContent = t("notSet", "Not set");
     target.append(item);
     return;
   }
@@ -556,34 +575,39 @@ function renderNeedMatchAnalysis(analysis: NeedMatchAnalysisState): void {
   needMatchDetails.replaceChildren();
   delete needMatchStatus.dataset.matchStatus;
   if (analysis.state === "analyzing") {
-    needMatchStatus.textContent = "Analyzing";
+    needMatchStatus.textContent = t("statusAnalyzing", "Analyzing");
     needMatchProduct.textContent = "";
-    needMatchExplanation.textContent = "Comparing this product with your saved needs...";
+    needMatchExplanation.textContent = t("needMatchComparing", "Comparing this product with your saved needs...");
     return;
   }
   if (analysis.state === "error") {
     renderNeedMatchError(analysis.message);
     return;
   }
-  renderNeedMatchResult(analysis.result);
+  renderNeedMatchResult(analysis.result, analysis.source, analysis.notice);
 }
 
-function renderNeedMatchResult(result: NeedMatchResult, source?: TaiwanNeedMatchView["source"]): void {
+function appendAssessmentRows(title: string, items: NeedMatchItem[]): void {
+  needMatchDetails.append(createAssessmentList(title, items));
+}
+
+function renderNeedMatchResult(result: NeedMatchResult, source?: TaiwanNeedMatchView["source"], notice?: string): void {
   needMatchSection.hidden = false;
   needMatchDetails.replaceChildren();
   setMatchStatus(needMatchStatus, result.status);
   needMatchProduct.textContent = compactProductName(result.productName);
-  needMatchExplanation.textContent = source ? `${source === "model" ? "AI-assisted" : "On-device"} · ${result.explanation}` : result.explanation;
-  appendAssessmentRows("Budget", result.budget ? [{ requirement: "Budget", ...result.budget }] : []);
-  appendAssessmentRows("Must have", result.mustHave);
-  appendAssessmentRows("Nice to have", result.niceToHave);
-  appendAssessmentRows("Exclude", result.exclude);
+  const explanation = source ? `${source === "model" ? t("sourceModel", "AI-assisted") : t("sourceLocal", "On-device")} · ${result.explanation}` : result.explanation;
+  needMatchExplanation.textContent = notice ? `${explanation} ${notice}` : explanation;
+  appendAssessmentRows(t("budget", "Budget"), result.budget ? [{ requirement: t("budget", "Budget"), ...result.budget }] : []);
+  appendAssessmentRows(t("mustHave", "Must have"), result.mustHave);
+  appendAssessmentRows(t("niceToHave", "Nice to have"), result.niceToHave);
+  appendAssessmentRows(t("exclude", "Exclude"), result.exclude);
 }
 
 function renderNeedMatchError(message: string): void {
   resetExchangeComparison();
   needMatchSection.hidden = false;
-  needMatchStatus.textContent = "Error";
+  needMatchStatus.textContent = t("statusError", "Error");
   needMatchStatus.dataset.matchStatus = "mismatched";
   needMatchProduct.textContent = "";
   needMatchExplanation.textContent = message;
@@ -673,46 +697,6 @@ async function compareWithExchangeRate(): Promise<void> {
   }
 }
 
-function appendAssessmentRows(title: string, items: NeedMatchItem[]): void {
-  const list = document.createElement("ul");
-  list.className = "assessment-list";
-  if (items.length === 0) list.append(createAssessmentRow(title, "unknown"));
-  else for (const item of items) list.append(createAssessmentRow(item.requirement, item.status, item.explanation));
-  needMatchDetails.append(list);
-}
-
-function createAssessmentRow(label: string, matchStatus: NeedMatchStatus, explanation?: string): HTMLLIElement {
-  const item = document.createElement("li");
-  item.className = "assessment-row";
-  item.dataset.matchStatus = matchStatus;
-  item.setAttribute("aria-label", `${label}: ${matchStatus}`);
-  const icon = document.createElement("span");
-  icon.className = "assessment-icon";
-  icon.textContent = matchStatus === "matched" ? "✓" : matchStatus === "mismatched" ? "✕" : "?";
-  icon.dataset.matchStatus = matchStatus;
-  icon.setAttribute("aria-hidden", "true");
-  const text = document.createElement("span");
-  text.className = "assessment-label";
-  text.textContent = label;
-  if (explanation) {
-    const detail = document.createElement("small");
-    detail.className = "assessment-explanation";
-    detail.textContent = explanation;
-    text.append(detail);
-  }
-  item.append(icon, text);
-  return item;
-}
-
-function setMatchStatus(element: HTMLElement, matchStatus: NeedMatchStatus): void {
-  element.textContent = matchStatus;
-  element.dataset.matchStatus = matchStatus;
-}
-
-function compactProductName(productName: string): string {
-  const compacted = productName.replace(/\b2D\s+Flat\s+Printing\b/gi, " ").replace(/\b2D\s+Flat\b/gi, " ").replace(/\bWomen's\b/gi, " ").replace(/\bLadies\b/gi, " ").replace(/\bElegant\s+Comfortable\b/gi, " ").replace(/\bDoll\s+Shirt\b/gi, " ").replace(/\bChic\b/gi, " ").replace(/\bTop\s+Fun\b/gi, " ").replace(/\bPattern\s+Design\b/gi, " ").replace(/\bMulticolor\s+Casual\s+Party\s+Travel\s+Birthday\b/gi, " ").replace(/\b(3\/4\s+Sleeve)\s+\1\b/gi, "$1").replace(/[,\s]+/g, " ").trim();
-  return (compacted || productName).split(/\s+/).filter(Boolean).slice(0, 7).join(" ");
-}
 
 function setEditing(editing: boolean): void {
   isEditing = editing;
@@ -723,7 +707,7 @@ function setEditing(editing: boolean): void {
   editButton.hidden = editing || !hasSavedValue;
   editButton.disabled = editing || !hasSavedValue;
   summarySection.hidden = editing || !hasSavedValue;
-  summaryState.textContent = "Saved";
+  summaryState.textContent = t("saved", "Saved");
 }
 
 function setBusy(busy: boolean): void {
@@ -745,10 +729,10 @@ async function requestPriceComparison(): Promise<void> {
   clearPriceComparisonView();
   setBusy(true);
   showView("prices");
-  priceStatus.textContent = "Comparing prices...";
+  priceStatus.textContent = t("comparingPrices", "Comparing prices...");
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (typeof tab?.id !== "number") throw new Error("Open a supported product page first.");
+    if (typeof tab?.id !== "number") throw new Error(t("errorOpenProductFirst", "Open a supported product page first."));
     if (controller.signal.aborted) return;
     priceComparisonTabId = tab.id;
     priceComparisonWindowId = tab.windowId;
@@ -847,68 +831,6 @@ function renderPriceComparison(data: PriceComparisonResult): void {
   priceChart.replaceChildren(...createPriceBars(bins, currency, matchingCurrency ? savedNeed : undefined));
 }
 
-export function createPriceBars(bins: PriceBin[], currency: string, userNeed?: Pick<UserNeed, "minBudget" | "maxBudget" | "budgetCurrency">): HTMLElement[] {
-  const maximumCount = Math.max(...bins.map(({ count }) => count), 1);
-  return bins.map((bin) => {
-    const inBudget = userNeed?.budgetCurrency === currency &&
-      isBinInBudget(bin, userNeed.minBudget, userNeed.maxBudget);
-    const group = document.createElement("div");
-    group.className = `price-bar-group${inBudget ? " in-budget" : ""}`;
-    const column = document.createElement("div");
-    column.className = `price-bar-column${inBudget ? " in-budget" : ""}`;
-    if (inBudget) {
-      column.title = "Within your budget range";
-      column.setAttribute("aria-label", "Within budget range");
-    }
-    const count = document.createElement("span");
-    count.className = "price-bar-count";
-    count.textContent = String(bin.count);
-    const bar = document.createElement("span");
-    bar.className = "price-bar";
-    bar.style.height = `${(bin.count / maximumCount) * 100}%`;
-    column.append(count, bar);
-    const label = document.createElement("span");
-    label.className = "price-bar-label";
-    label.textContent = `${formatPrice(bin.lower, currency)}-${formatPrice(bin.upper, currency)}`;
-    group.append(column, label);
-    return group;
-  });
-}
-
-function budgetLabel(userNeed: UserNeed, currency: string): string {
-  if (userNeed.minBudget === null && userNeed.maxBudget === null) return "";
-  if (!userNeed.budgetCurrency) return "Choose your saved budget currency to compare prices.";
-  if (userNeed.budgetCurrency !== currency) return `Budget in ${userNeed.budgetCurrency} · listings in ${currency}`;
-  const minimum = userNeed.minBudget === null ? "no min" : formatPrice(userNeed.minBudget, currency);
-  const maximum = userNeed.maxBudget === null ? "no max" : formatPrice(userNeed.maxBudget, currency);
-  return `Budget: ${minimum} - ${maximum}`;
-}
-
-function formatPrice(value: number, currency = ""): string {
-  if (currency === "TWD") return `NT$${value.toLocaleString("zh-TW", { maximumFractionDigits: 2 })}`;
-  return `${value.toFixed(2)} ${currency}`.trim();
-}
-
-function isPriceComparisonResult(value: unknown): value is PriceComparisonResult {
-  return isRecord(value) && value.type === "DEHYPE_PRICE_COMPARISON_RESULT" && (value.source === "api" || value.source === "dom") &&
-    (value.retailer === undefined || isRetailer(value.retailer)) && Array.isArray(value.products) && typeof value.productName === "string" &&
-    typeof value.searchKeyword === "string" && typeof value.min === "number" && typeof value.max === "number" && typeof value.median === "number";
-}
-
-function isPriceComparisonError(value: unknown): value is { type: string; message: string } {
-  return isRecord(value) && value.type === "DEHYPE_PRICE_COMPARISON_ERROR" && typeof value.message === "string";
-}
-
-function isPageStateResponse(value: unknown): value is GetPageStateResponse {
-  return isRecord(value) &&
-    value.type === "DEHYPE_PAGE_STATE_RESULT" &&
-    typeof value.neutralized === "boolean" &&
-    typeof value.priceComparisonActive === "boolean" &&
-    (value.priceComparisonSupported === undefined || typeof value.priceComparisonSupported === "boolean") &&
-    typeof value.supportedProduct === "boolean" &&
-    (value.localNeutralization === undefined || typeof value.localNeutralization === "boolean") &&
-    (value.retailer === undefined || isRetailer(value.retailer));
-}
 
 function isViewName(value: string | undefined): value is ViewName {
   return value === "home" || value === "needs" || value === "prices" || value === "settings" || value === "audit";
@@ -919,9 +841,6 @@ function initialView(): ViewName {
   return isViewName(requested) ? requested : "home";
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
 
 function setStatus(message: string, state: StatusState): void {
   status.textContent = message;
@@ -933,10 +852,4 @@ function budgetSummaryValue(value: number | null, currency?: string): string {
   if (value === null) return "Not set";
   return currency ? formatPrice(value, currency) : `${value} (choose currency)`;
 }
-function errorMessage(error: unknown): string { return error instanceof Error ? error.message : String(error); }
 
-function requiredElement<ElementType extends Element>(selector: string): ElementType {
-  const element = document.querySelector<ElementType>(selector);
-  if (!element) throw new Error(`Side Panel element not found: ${selector}`);
-  return element;
-}

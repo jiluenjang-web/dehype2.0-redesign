@@ -3,13 +3,13 @@ import { describe, expect, it } from "vitest";
 import {
   finishDecisionViewsForTab,
 } from "./decisionReplayStorage.js";
-import { createDecisionEvent } from "../shared/decisionReplay.ts";
+import { createDecisionEvent } from "../shared/decisionReplay.js";
 
-function createStorage(initialSession) {
-  let value = initialSession;
+function createStorage(initialSession?: unknown) {
+  let value: unknown = initialSession;
   return {
     get: async () => ({ decisionReplaySession: value }),
-    set: async (next) => {
+    set: async (next: Record<string, unknown>) => {
       value = next.decisionReplaySession;
     },
   };

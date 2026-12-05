@@ -25,7 +25,7 @@ const userNeed = {
 const productValues = { name: "HOT Laptop", currentPrice: "$50" };
 const validMatch = JSON.stringify({
   explanation: "The known facts meet the required criteria.",
-  budget: { status: "matched", explanation: "The price is in range." },
+  budget: null,
   mustHave: [{ status: "unknown", explanation: "USB-C is not specified." }],
   niceToHave: [],
   exclude: [],
@@ -79,6 +79,7 @@ describe("Need Match workflow", () => {
     ).resolves.toMatchObject({
       state: "success",
       analysisId: "analysis-1",
+      source: "model",
       result: { status: "unknown", productName: "HOT Laptop" },
     });
 
@@ -91,9 +92,11 @@ describe("Need Match workflow", () => {
     expect(request?.body as string).toContain("USB-C");
     expect(request?.body as string).not.toContain('"id":');
     expect(request?.body as string).not.toContain("key-test");
+    expect(request?.body as string).not.toContain("$50");
+    expect(request?.body as string).not.toContain('"maxBudget": 100');
   });
 
-  it("stores an error without AI settings and does not call the provider", async () => {
+  it("stores an on-device result without AI settings and does not call the provider", async () => {
     const storage = createStorage({ includeSettings: false });
     const fetchImpl = vi.fn<ProviderFetch>();
 
@@ -105,14 +108,44 @@ describe("Need Match workflow", () => {
         createAnalysisId: () => "analysis-2",
       }),
     ).resolves.toMatchObject({
-      state: "error",
-      message: expect.stringContaining("Open Dehype"),
+      state: "success",
+      source: "local",
+      result: { productName: "HOT Laptop", status: "unknown" },
     });
 
     expect(fetchImpl).not.toHaveBeenCalled();
     expect(storage.values.needMatchAnalysis).toMatchObject({
-      state: "error",
+      state: "success",
       analysisId: "analysis-2",
+      source: "local",
+    });
+  });
+
+  it("judges a Temu budget on-device when the budget currency matches the listed price", async () => {
+    const storage = createStorage({ includeSettings: false });
+    storage.values.userNeed = { ...userNeed, maxBudget: 20, budgetCurrency: "CAD", mustHave: [] };
+
+    const within = await runNeedMatchWorkflow({
+      productValues: { name: "12 oz bottle", currentPrice: "CA$13.60" },
+      storage,
+      fetchImpl: vi.fn<ProviderFetch>(),
+      createAnalysisId: () => "analysis-budget-1",
+    });
+    expect(within).toMatchObject({
+      state: "success",
+      source: "local",
+      result: { status: "matched", budget: { status: "matched" } },
+    });
+
+    const over = await runNeedMatchWorkflow({
+      productValues: { name: "12 oz bottle", currentPrice: "CA$43.22" },
+      storage,
+      fetchImpl: vi.fn<ProviderFetch>(),
+      createAnalysisId: () => "analysis-budget-2",
+    });
+    expect(over).toMatchObject({
+      state: "success",
+      result: { status: "mismatched", budget: { status: "mismatched" } },
     });
   });
 
@@ -135,7 +168,7 @@ describe("Need Match workflow", () => {
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
-  it("stores provider and malformed response errors", async () => {
+  it("falls back to the on-device result on provider and malformed response errors", async () => {
     const providerErrorStorage = createStorage();
     await runNeedMatchWorkflow({
       productValues,
@@ -146,8 +179,9 @@ describe("Need Match workflow", () => {
       createAnalysisId: () => "analysis-4",
     });
     expect(providerErrorStorage.values.needMatchAnalysis).toMatchObject({
-      state: "error",
-      message: expect.stringContaining("Invalid key"),
+      state: "success",
+      source: "local",
+      notice: expect.stringContaining("Invalid key"),
     });
 
     const malformedStorage = createStorage();
@@ -158,8 +192,9 @@ describe("Need Match workflow", () => {
       createAnalysisId: () => "analysis-5",
     });
     expect(malformedStorage.values.needMatchAnalysis).toMatchObject({
-      state: "error",
-      message: expect.stringContaining("invalid JSON"),
+      state: "success",
+      source: "local",
+      notice: expect.stringContaining("invalid JSON"),
     });
   });
 

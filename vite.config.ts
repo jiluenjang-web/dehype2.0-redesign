@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 
@@ -38,10 +38,11 @@ function copyExtensionMetadata(): Plugin {
           resolve(outputRoot, "manifest.json"),
           `${JSON.stringify(manifest, null, 2)}\n`,
         ),
-        copyFile(
-          resolve(extensionRoot, "img/Dehype.png"),
-          resolve(outputRoot, "img/Dehype.png"),
+        ...["Dehype.png", "icon-16.png", "icon-32.png", "icon-48.png", "icon-128.png"].map((name) =>
+          copyFile(resolve(extensionRoot, "img", name), resolve(outputRoot, "img", name)),
         ),
+        // Chrome reads manifest and UI strings from _locales at the extension root.
+        cp(resolve(extensionRoot, "_locales"), resolve(outputRoot, "_locales"), { recursive: true }),
       ]);
     },
   };

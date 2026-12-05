@@ -10,7 +10,7 @@ import {
   generateKeywordWithSavedSettings,
   matchesReplayProductPage,
   neutralizeWithSavedSettings,
-} from "./background.ts";
+} from "./background.js";
 
 it("accepts an Amazon replay snapshot for the ASIN Chrome reports after switching variants", () => {
   const sender = { url: "https://www.amazon.com/dp/B0DPXYBWPD", tab: { url: "https://www.amazon.com/dp/B0D523L7YN?th=1" } };
@@ -43,18 +43,18 @@ const savedUserNeed = {
   exclude: [],
 };
 
-function storage(settings, extraValues = {}) {
-  const values = {
+function storage(settings?: unknown, extraValues: Record<string, unknown> = {}) {
+  const values: Record<string, unknown> = {
     ...(settings ? { [AI_SETTINGS_KEY]: settings } : {}),
     ...extraValues,
   };
   return {
     values,
     get: vi.fn(async () => ({ ...values })),
-    set: vi.fn(async (items) => {
+    set: vi.fn(async (items: Record<string, unknown>) => {
       Object.assign(values, items);
     }),
-    remove: vi.fn(async (key) => {
+    remove: vi.fn(async (key: string) => {
       delete values[key];
     }),
   };
@@ -65,7 +65,6 @@ describe("background neutralization coordinator", () => {
     await expect(
       generateKeywordWithSavedSettings(
         "Sparkling Cat Eye Gel Polish - Magnetic Glitter",
-        { storage: storage() },
       ),
     ).resolves.toBe("Sparkling Cat Eye Gel Polish Magnetic");
   });
@@ -177,10 +176,7 @@ describe("background neutralization coordinator", () => {
       json: async () => ({
         output_text: JSON.stringify({
           explanation: "The product facts can be compared with the saved needs.",
-          budget: {
-            status: "matched",
-            explanation: "The price is in range.",
-          },
+          budget: null,
           mustHave: [
             {
               status: "matched",
@@ -206,6 +202,7 @@ describe("background neutralization coordinator", () => {
     expect(testStorage.values.needMatchAnalysis).toMatchObject({
       state: "success",
       analysisId: "background-analysis-1",
+      source: "model",
       result: { status: "matched" },
     });
   });

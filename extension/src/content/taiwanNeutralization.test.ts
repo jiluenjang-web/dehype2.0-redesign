@@ -50,6 +50,20 @@ describe("Taiwan retailer local neutralization", () => {
     expect(root.outerHTML).toBe(before);
   });
 
+  it("hides Shopee add-on deals and flash-sale countdowns but keeps price and variants", () => {
+    document.body.innerHTML = `<section class="card"><h1 class="auau1S">保溫杯</h1>
+      <div id="flash"><span>限時特賣</span><span>結束於</span><span>01</span>:<span>59</span>:<span>08</span></div>
+      <div class="pyzxvq" id="price">$290</div>
+      <button class="selection-box-selected" id="variant">深藍</button>
+      <section id="addon"><h2>加購優惠</h2><p>加 $49 換購杯刷</p></section>
+      <section id="shipping"><h2>運送</h2><p>運費 $0 起</p></section>
+      <button id="purchase">直接購買</button></section>`;
+    const root = findTaiwanNeutralRoot(document, "shopee")!;
+    const targets = findTaiwanNeutralizationTargets(root, "shopee");
+    expect(targets.map(({ element }) => element.id).sort()).toEqual(["addon", "flash"]);
+    expect(targets.find(({ element }) => element.id === "flash")?.reason).toBe("countdown");
+  });
+
   it("leaves purchase controls visible even when a promotional selector matches their container", () => {
     document.body.innerHTML = `<section class="card"><h1 class="auau1S">手機殼</h1>
       <section class="mini-vouchers"><button aria-label="立即購買"><svg></svg></button></section>
