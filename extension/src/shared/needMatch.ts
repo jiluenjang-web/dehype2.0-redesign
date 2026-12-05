@@ -48,7 +48,15 @@ export interface NeedMatchResult {
 
 export type NeedMatchAnalysisState =
   | { state: "analyzing"; analysisId: string }
-  | { state: "success"; analysisId: string; result: NeedMatchResult }
+  | {
+    state: "success";
+    analysisId: string;
+    result: NeedMatchResult;
+    /** Whether a model refined the deterministic result. */
+    source?: "local" | "model";
+    /** Short, user-visible note, e.g. why the model was not used. */
+    notice?: string;
+  }
   | { state: "error"; analysisId: string; message: string };
 
 export interface NeedMatchStorage {
@@ -77,10 +85,14 @@ export function validateNeedMatchAnalysisState(
   }
 
   if (value.state === "success") {
+    const source = value.source === "local" || value.source === "model" ? value.source : undefined;
+    const notice = isNonEmptyString(value.notice) ? value.notice.trim().slice(0, 300) : undefined;
     return {
       state: "success",
       analysisId: value.analysisId,
       result: validateNeedMatchResult(value.result),
+      ...(source && { source }),
+      ...(notice && { notice }),
     };
   }
 

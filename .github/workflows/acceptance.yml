@@ -1,0 +1,52 @@
+name: Retailer acceptance
+
+# Weekly check that the built extension still neutralizes and restores the six
+# retailer pages. Fixture runs must pass. Live runs open the real product pages
+# and only report: hosted runners are often stopped by login or bot checks,
+# which the report marks as "blocked" rather than failed.
+on:
+  schedule:
+    - cron: "17 1 * * 1" # Mondays 09:17 Taiwan time
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Also open the real retailer pages
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    name: Acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.2
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build extension
+        run: npm run build
+      - name: Install Playwright Chromium
+        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Fixture acceptance (English)
+        run: npm run acceptance
+      - name: Fixture acceptance (Traditional Chinese)
+        run: npm run acceptance -- --lang=zh-TW
+      - name: Live acceptance
+        if: github.event_name == 'schedule' || inputs.live
+        continue-on-error: true
+        run: npm run acceptance -- --live | tee live-acceptance.txt
+      - name: Upload live report
+        if: always() && hashFiles('live-acceptance.txt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-acceptance
+          path: live-acceptance.txt

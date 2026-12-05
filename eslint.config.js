@@ -20,4 +20,16 @@ export default tseslint.config(
       },
     },
   },
+  {
+    // Node scripts and the exchange-rate worker run outside the extension.
+    // Callbacks passed to Playwright page.evaluate run in the page.
+    files: ["scripts/**/*.mjs", "backend/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        process: "readonly", URL: "readonly", fetch: "readonly", Response: "readonly",
+        AbortController: "readonly", setTimeout: "readonly", clearTimeout: "readonly",
+        location: "readonly", getComputedStyle: "readonly",
+      },
+    },
+  },
 );

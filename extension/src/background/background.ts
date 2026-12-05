@@ -15,6 +15,7 @@ import {
   endDecisionSession,
   finishDecisionViewsForTab,
   loadDecisionSession,
+  pruneExpiredDecisionEvents,
   resetDecisionSession,
 } from "./decisionReplayStorage.js";
 import { analyzeDecisionReplay } from "./decisionReplayAnalysis.js";
@@ -83,7 +84,7 @@ if (typeof chrome !== "undefined" && chrome.runtime?.onMessage) {
     }
 
     if (isRecord(message) && message.type === "DEHYPE_REPLAY_GET_SESSION") {
-      void queueReplayUpdate(() => loadDecisionSession()).then((session) =>
+      void queueReplayUpdate(() => pruneExpiredDecisionEvents()).then((session) =>
         sendResponse({ type: "DEHYPE_REPLAY_SESSION_RESULT", session }),
       );
       return true;
@@ -135,7 +136,7 @@ if (typeof chrome !== "undefined" && chrome.runtime?.onMessage) {
     }
 
     if (isRecord(message) && message.type === "DEHYPE_REPLAY_ANALYZE") {
-      void queueReplayUpdate(() => loadDecisionSession())
+      void queueReplayUpdate(() => pruneExpiredDecisionEvents())
         .then((session) => analyzeDecisionReplay(session))
         .then((result) =>
           sendResponse({ type: "DEHYPE_REPLAY_ANALYSIS_RESULT", result }),
@@ -204,6 +205,13 @@ if (typeof chrome !== "undefined" && chrome.runtime?.onMessage) {
         }),
       );
     return true;
+  });
+}
+
+if (typeof chrome !== "undefined" && chrome.runtime?.onStartup) {
+  // Apply the replay retention window even if the replay page is never opened.
+  chrome.runtime.onStartup.addListener(() => {
+    void queueReplayUpdate(() => pruneExpiredDecisionEvents()).catch(() => undefined);
   });
 }
 

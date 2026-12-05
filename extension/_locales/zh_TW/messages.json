@@ -1,0 +1,584 @@
+{
+  "appName": {
+    "message": "Dehype 冷靜購物助手",
+    "description": "Extension name in Chrome and the Web Store (max 75 chars)."
+  },
+  "appShortName": {
+    "message": "Dehype"
+  },
+  "appDescription": {
+    "message": "弱化購物頁上的倒數、限量與促銷壓力，並在本機核對優惠、比價與預算。",
+    "description": "Extension description (max 132 chars)."
+  },
+  "actionTitle": {
+    "message": "開啟 Dehype",
+    "description": "Toolbar button tooltip."
+  },
+  "localeTag": {
+    "message": "zh-Hant-TW"
+  },
+  "brandHome": {
+    "message": "Dehype 首頁"
+  },
+  "homeEyebrow": {
+    "message": "冷靜購物助手"
+  },
+  "homeTitle1": {
+    "message": "留下商品，"
+  },
+  "homeTitle2": {
+    "message": "放下壓力。"
+  },
+  "homeIntro": {
+    "message": "Dehype 弱化購物頁上的催促訊號，商品資訊與版面維持原樣。"
+  },
+  "currentPage": {
+    "message": "目前頁面"
+  },
+  "stateChecking": {
+    "message": "檢查中"
+  },
+  "checkingHeading": {
+    "message": "正在檢查目前頁面"
+  },
+  "checkingDescription": {
+    "message": "Dehype 正在確認這是不是支援的商品頁。"
+  },
+  "neutralizeAiOption": {
+    "message": "使用 AI 改寫商品標題與簡短描述。這會把這些文字傳給你設定的 AI 供應商。"
+  },
+  "neutralizeButton": {
+    "message": "中性化這個頁面"
+  },
+  "decisionTools": {
+    "message": "決策工具"
+  },
+  "openAPage": {
+    "message": "開啟頁面"
+  },
+  "featureAuditTitle": {
+    "message": "優惠證據檢查"
+  },
+  "featureAuditHint": {
+    "message": "查看優惠背後的條件"
+  },
+  "featureNeedTitle": {
+    "message": "購物需求"
+  },
+  "featureNeedHint": {
+    "message": "預算、必要條件與偏好"
+  },
+  "featurePriceTitle": {
+    "message": "站內比價"
+  },
+  "featurePriceHint": {
+    "message": "價格分布與行情範圍"
+  },
+  "featureReplayTitle": {
+    "message": "決策回放"
+  },
+  "featureReplayHint": {
+    "message": "回顧選購過程與 AI 反思"
+  },
+  "aiNoticeTitle": {
+    "message": "連接 AI 供應商"
+  },
+  "aiNoticeHint": {
+    "message": "選用：AI 輔助需求比對與回放分析"
+  },
+  "aiSettings": {
+    "message": "AI 設定"
+  },
+  "notConfigured": {
+    "message": "尚未設定 →"
+  },
+  "connectedSummary": {
+    "message": "{0} · 已連接 →"
+  },
+  "back": {
+    "message": "← 返回"
+  },
+  "auditTitle1": {
+    "message": "檢查"
+  },
+  "auditTitle2": {
+    "message": "優惠"
+  },
+  "auditSource": {
+    "message": "要檢查的來源"
+  },
+  "auditPaste": {
+    "message": "貼上優惠文字"
+  },
+  "auditOfferWording": {
+    "message": "優惠文案"
+  },
+  "auditExample": {
+    "message": "使用模擬的 AI 回應，離線比較結果。"
+  },
+  "auditAiConsent": {
+    "message": "這次檢查會把擷取或貼上的優惠文字傳給我設定的 AI 供應商，用來辨識優惠類型並引用資格條件。"
+  },
+  "auditRun": {
+    "message": "檢查優惠"
+  },
+  "auditDownload": {
+    "message": "下載報告（.txt）"
+  },
+  "needsEyebrow": {
+    "message": "購物需求"
+  },
+  "needsTitle1": {
+    "message": "記住你原本的"
+  },
+  "needsTitle2": {
+    "message": "購買意圖。"
+  },
+  "needsIntro": {
+    "message": "儲存你原本打算遵守的預算與商品條件。"
+  },
+  "preferences": {
+    "message": "偏好設定"
+  },
+  "budgetCurrencyNote": {
+    "message": "請選擇預算的幣別。其他幣別的標價需要另外換算核對。"
+  },
+  "budgetCurrency": {
+    "message": "預算幣別"
+  },
+  "chooseCurrency": {
+    "message": "選擇幣別"
+  },
+  "minBudget": {
+    "message": "最低預算"
+  },
+  "maxBudget": {
+    "message": "最高預算"
+  },
+  "notSet": {
+    "message": "未設定"
+  },
+  "mustHave": {
+    "message": "必要條件"
+  },
+  "niceToHave": {
+    "message": "加分條件"
+  },
+  "exclude": {
+    "message": "排除條件"
+  },
+  "onePerLineRequirement": {
+    "message": "每行一項條件"
+  },
+  "onePerLinePreference": {
+    "message": "每行一項偏好"
+  },
+  "onePerLineExclusion": {
+    "message": "每行一項排除條件"
+  },
+  "save": {
+    "message": "儲存"
+  },
+  "edit": {
+    "message": "編輯"
+  },
+  "reset": {
+    "message": "重設"
+  },
+  "currentIntent": {
+    "message": "目前的購買意圖"
+  },
+  "saved": {
+    "message": "已儲存"
+  },
+  "minimum": {
+    "message": "最低"
+  },
+  "maximum": {
+    "message": "最高"
+  },
+  "median": {
+    "message": "中位數"
+  },
+  "needMatch": {
+    "message": "需求比對"
+  },
+  "budget": {
+    "message": "預算"
+  },
+  "pricesEyebrow": {
+    "message": "站內比價"
+  },
+  "pricesTitle1": {
+    "message": "看清行情，"
+  },
+  "pricesTitle2": {
+    "message": "不只看折扣。"
+  },
+  "comparingPrices": {
+    "message": "正在比價…"
+  },
+  "priceDistribution": {
+    "message": "價格分布"
+  },
+  "products": {
+    "message": "商品數"
+  },
+  "priceRange": {
+    "message": "價格區間"
+  },
+  "priceStatistics": {
+    "message": "價格統計"
+  },
+  "compareAgain": {
+    "message": "重新比價"
+  },
+  "settingsEyebrow": {
+    "message": "設定"
+  },
+  "settingsTitle1": {
+    "message": "選擇你的"
+  },
+  "settingsTitle2": {
+    "message": "冷靜助手。"
+  },
+  "settingsIntro": {
+    "message": "AI 是選用功能。不設定 AI 也能使用本機的頁面整理與預算判定。"
+  },
+  "aiProvider": {
+    "message": "AI 供應商"
+  },
+  "model": {
+    "message": "模型"
+  },
+  "apiKey": {
+    "message": "API 金鑰"
+  },
+  "apiKeyPlaceholder": {
+    "message": "輸入你的 API 金鑰"
+  },
+  "remoteConsent": {
+    "message": "允許所選供應商接收：中性化時的商品資訊、Temu 需求比對時的商品標題、描述與你儲存的條件（不含預算），以及你要求 Gemini 分析決策回放時的選購紀錄。優惠檢查會在傳送優惠文字前另外詢問。"
+  },
+  "taiwanNeedConsent": {
+    "message": "在蝦皮、momo 與 PChome 24h 自動使用 AI 需求比對。這會把可見的標題、目前選項、簡短描述與你儲存的商品條件傳給所選供應商。預算判定仍在本機進行。"
+  },
+  "usNeedConsent": {
+    "message": "在 Amazon 與 eBay 自動使用 AI 需求比對。這會把商品文字、目前選項與你儲存的商品條件傳給所選供應商。預算判定仍在本機進行。"
+  },
+  "saveSettings": {
+    "message": "儲存設定"
+  },
+  "settingsKeyStorage": {
+    "message": "API 金鑰以未加密方式存在這個 Chrome 設定檔的擴充功能儲存空間，只會傳給你選擇的供應商。"
+  },
+  "dataHeading": {
+    "message": "這台裝置上的資料"
+  },
+  "dataFactKey": {
+    "message": "AI 設定與 API 金鑰存在 chrome.storage.local，沒有加密，能使用這個 Chrome 設定檔的人都讀得到。Dehype 只會在你同意的功能中，把金鑰傳給你選擇的 AI 供應商。"
+  },
+  "dataFactLocal": {
+    "message": "購物需求、需求比對結果與決策回放也只存在這個瀏覽器。回放最多保留 500 筆事件，超過 30 天的事件會自動刪除。"
+  },
+  "dataFactNetwork": {
+    "message": "Dehype 沒有帳號、分析或遙測。唯一的其他連線是查詢公開的美元／台幣匯率，不包含任何購物資料。"
+  },
+  "clearData": {
+    "message": "清除所有本機資料"
+  },
+  "clearDataWarning": {
+    "message": "這會從這個瀏覽器刪除 API 金鑰、AI 設定、購物需求、需求比對結果與決策回放，並移除 AI 供應商的存取權限。刪除後無法復原。"
+  },
+  "clearDataConfirm": {
+    "message": "全部刪除"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "dataCleared": {
+    "message": "已從這個瀏覽器刪除所有 Dehype 資料。"
+  },
+  "dataClearedPermissionsKept": {
+    "message": "已刪除所有 Dehype 資料。若 chrome://extensions 仍列出 AI 供應商的存取權限，請在那裡移除。"
+  },
+  "dataClearFailed": {
+    "message": "無法刪除本機資料。"
+  },
+  "loading": {
+    "message": "正在載入 Dehype…"
+  },
+  "statusEditingNeeds": {
+    "message": "正在編輯購物需求。"
+  },
+  "statusNeedsSaved": {
+    "message": "購物需求已儲存在這個瀏覽器。"
+  },
+  "statusNeedsReset": {
+    "message": "購物需求已重設。"
+  },
+  "statusReady": {
+    "message": "Dehype 已就緒。"
+  },
+  "stateUnavailable": {
+    "message": "不支援"
+  },
+  "openSupportedHeading": {
+    "message": "請開啟支援的商品頁"
+  },
+  "openSupportedDescription": {
+    "message": "請開啟 Temu、蝦皮、momo、PChome 24h、Amazon.com 或 eBay.com 的商品頁。"
+  },
+  "statusRestoring": {
+    "message": "正在還原原始頁面…"
+  },
+  "statusNeutralizing": {
+    "message": "正在中性化目前頁面…"
+  },
+  "statusRestored": {
+    "message": "已還原原始商品頁。"
+  },
+  "statusSettingsSaved": {
+    "message": "AI 設定已儲存在這個瀏覽器。"
+  },
+  "errorConsentRequired": {
+    "message": "啟用 AI 分析前，請先勾選同意。"
+  },
+  "errorProviderDenied": {
+    "message": "未取得供應商存取權限。本機頁面整理仍可使用。"
+  },
+  "statusAnalyzing": {
+    "message": "分析中"
+  },
+  "needMatchComparing": {
+    "message": "正在比對這項商品與你儲存的需求…"
+  },
+  "statusError": {
+    "message": "錯誤"
+  },
+  "sourceModel": {
+    "message": "AI 輔助"
+  },
+  "sourceLocal": {
+    "message": "本機判定"
+  },
+  "match_matched": {
+    "message": "符合"
+  },
+  "match_mismatched": {
+    "message": "不符合"
+  },
+  "match_unknown": {
+    "message": "待確認"
+  },
+  "errorOpenProductFirst": {
+    "message": "請先開啟支援的商品頁。"
+  },
+  "replayTitle1": {
+    "message": "回顧你的"
+  },
+  "replayTitle2": {
+    "message": "決策路徑。"
+  },
+  "replayLoadingSession": {
+    "message": "正在載入紀錄…"
+  },
+  "replayIntentLabel": {
+    "message": "購物需求"
+  },
+  "replayIntentHeading": {
+    "message": "原本的購買意圖"
+  },
+  "replayLoadingNeeds": {
+    "message": "正在載入已存需求…"
+  },
+  "replayEditNeed": {
+    "message": "編輯購物需求"
+  },
+  "replayDeterministic": {
+    "message": "本機回放"
+  },
+  "replayWhatHappened": {
+    "message": "發生了什麼"
+  },
+  "replayAttentionShare": {
+    "message": "注意力分布"
+  },
+  "replayJourney": {
+    "message": "瀏覽路徑"
+  },
+  "replayPricePath": {
+    "message": "價格路徑"
+  },
+  "replaySignals": {
+    "message": "遇到的促購訊號"
+  },
+  "replaySequence": {
+    "message": "順序"
+  },
+  "replayTimeline": {
+    "message": "時間軸"
+  },
+  "replaySnapshot": {
+    "message": "快照"
+  },
+  "replayProductsViewed": {
+    "message": "看過的商品"
+  },
+  "replayOptionalAi": {
+    "message": "選用的 AI 反思"
+  },
+  "replayMeaning": {
+    "message": "這可能代表什麼？"
+  },
+  "replayGeminiNote": {
+    "message": "啟用遠端同意後，這會把目前的回放摘要傳給 Gemini。"
+  },
+  "replayAnalyze": {
+    "message": "用 Gemini 分析"
+  },
+  "replayOpenSettings": {
+    "message": "開啟 AI 設定"
+  },
+  "replayFooter": {
+    "message": "選購紀錄只存在這個瀏覽器，超過 30 天的事件會自動刪除。"
+  },
+  "replayAnalyzing": {
+    "message": "正在分析本機回放…"
+  },
+  "replayAnalysisNotStarted": {
+    "message": "無法開始回放分析。"
+  },
+  "replayMeta": {
+    "message": "{0} 筆事件 · 開始於 {1}"
+  },
+  "replayNoActivity": {
+    "message": "還沒有商品瀏覽紀錄。"
+  },
+  "replayRevisited": {
+    "message": "再次瀏覽"
+  },
+  "replayViewing": {
+    "message": "瀏覽中"
+  },
+  "replayViewed": {
+    "message": "已瀏覽"
+  },
+  "replaySession": {
+    "message": "工作階段"
+  },
+  "replayUnderBudget": {
+    "message": "低於預算 {0}"
+  },
+  "replayOverBudget": {
+    "message": "超出預算 {0}"
+  },
+  "replayBudgetUnavailable": {
+    "message": "無法比對預算"
+  },
+  "replayNoBudget": {
+    "message": "沒有記錄預算"
+  },
+  "kpiProducts": {
+    "message": "看過的商品"
+  },
+  "kpiDecisionTime": {
+    "message": "決策時間"
+  },
+  "kpiComparisons": {
+    "message": "比較次數"
+  },
+  "kpiRevisits": {
+    "message": "再次瀏覽"
+  },
+  "kpiLastClick": {
+    "message": "最後一次購物車或購買點擊"
+  },
+  "kpiBudget": {
+    "message": "預算對照"
+  },
+  "replayNoViews": {
+    "message": "還沒有完成的商品瀏覽。"
+  },
+  "replayNoJourney": {
+    "message": "還沒有瀏覽路徑。"
+  },
+  "unknown": {
+    "message": "未知"
+  },
+  "replayNoPricePath": {
+    "message": "沒有價格路徑。"
+  },
+  "replayNoSignals": {
+    "message": "沒有記錄到促購訊號。"
+  },
+  "replayNoIntent": {
+    "message": "還沒有儲存購買意圖。"
+  },
+  "replayIntentOne": {
+    "message": "{0} · 已存 1 項條件"
+  },
+  "replayIntentMany": {
+    "message": "{0} · 已存 {1} 項條件"
+  },
+  "budgetNotSet": {
+    "message": "未設定預算"
+  },
+  "budgetChooseCurrency": {
+    "message": "請在購物需求選擇預算幣別"
+  },
+  "budgetUpTo": {
+    "message": "預算上限 {0}"
+  },
+  "budgetFrom": {
+    "message": "預算下限 {0}"
+  },
+  "budgetRange": {
+    "message": "預算 {0}–{1}"
+  },
+  "replayNoProducts": {
+    "message": "還沒有看過的商品。"
+  },
+  "replayAnalysisUnavailable": {
+    "message": "目前無法分析。回放紀錄會繼續保存。"
+  },
+  "analysisWhatHappened": {
+    "message": "發生了什麼"
+  },
+  "analysisJourney": {
+    "message": "路徑觀察"
+  },
+  "analysisAttention": {
+    "message": "注意力觀察"
+  },
+  "analysisInfluence": {
+    "message": "可能的影響"
+  },
+  "analysisReflection": {
+    "message": "反思"
+  },
+  "analysisUncertainty": {
+    "message": "不確定之處"
+  },
+  "analysisNoSignal": {
+    "message": "沒有記錄到訊號。"
+  },
+  "actionProductLink": {
+    "message": "點擊商品連結"
+  },
+  "actionAddToCart": {
+    "message": "點擊加入購物車"
+  },
+  "actionRemove": {
+    "message": "點擊移除"
+  },
+  "actionCheckout": {
+    "message": "點擊購買或結帳"
+  },
+  "actionVariant": {
+    "message": "切換規格"
+  },
+  "actionClicked": {
+    "message": "點擊"
+  }
+}

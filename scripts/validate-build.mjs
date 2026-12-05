@@ -81,11 +81,36 @@ for (const manifest of [sourceManifest, builtManifest]) {
   }
 }
 
+const STORE_ICON_SIZES = ["16", "32", "48", "128"];
+for (const manifest of [sourceManifest, builtManifest]) {
+  for (const size of STORE_ICON_SIZES) {
+    if (typeof manifest.icons?.[size] !== "string") throw new Error(`Manifest is missing the ${size}px icon.`);
+  }
+  if (manifest.default_locale !== "en") throw new Error("Manifest must declare default_locale \"en\".");
+  for (const field of ["name", "description"]) {
+    if (!/^__MSG_\w+__$/.test(manifest[field] ?? "")) throw new Error(`Manifest ${field} must come from _locales.`);
+  }
+}
+for (const [root, label] of [[extensionRoot, "source"], [outputRoot, "build"]]) {
+  const catalogs = {};
+  for (const locale of ["en", "zh_TW"]) {
+    catalogs[locale] = JSON.parse(await readFile(resolve(root, "_locales", locale, "messages.json"), "utf8"));
+  }
+  for (const key of ["appName", "appShortName", "appDescription", "actionTitle"]) {
+    for (const locale of Object.keys(catalogs)) {
+      if (typeof catalogs[locale][key]?.message !== "string") throw new Error(`${label} _locales/${locale} is missing ${key}.`);
+    }
+  }
+  const keys = (locale) => Object.keys(catalogs[locale]).sort().join("\n");
+  if (keys("en") !== keys("zh_TW")) throw new Error(`${label} locale catalogs must define the same keys.`);
+}
+
 const expectedFiles = [
   builtManifest.action?.default_popup,
   builtManifest.side_panel?.default_path,
   builtManifest.background?.service_worker,
-  builtManifest.icons?.["32"],
+  ...Object.values(builtManifest.icons ?? {}),
+  ...Object.values(builtManifest.action?.default_icon ?? {}),
   builtManifest.side_panel?.default_path,
   ...(builtManifest.content_scripts ?? []).flatMap((entry) => entry.js ?? []),
 ].filter((value) => typeof value === "string");
@@ -100,7 +125,8 @@ const sourceFiles = [
   sourceManifest.action?.default_popup,
   sourceManifest.side_panel?.default_path,
   sourceManifest.background?.service_worker,
-  sourceManifest.icons?.["32"],
+  ...Object.values(sourceManifest.icons ?? {}),
+  ...Object.values(sourceManifest.action?.default_icon ?? {}),
   ...(sourceManifest.content_scripts ?? []).flatMap((entry) => entry.js ?? []),
 ].filter((value) => typeof value === "string");
 

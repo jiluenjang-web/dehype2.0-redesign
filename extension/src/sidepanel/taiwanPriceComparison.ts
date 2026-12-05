@@ -4,6 +4,12 @@ import { summarizeTaiwanPriceSearch, taiwanSearchUrl, TAIWAN_PRICE_SEARCH_READ, 
 type SearchTabs = Pick<typeof chrome.tabs, "create" | "sendMessage" | "remove">;
 type SearchWindows = Pick<typeof chrome.windows, "create" | "get" | "remove">;
 const MIN_COMPARABLE_LISTINGS = 3;
+/**
+ * Retailers whose official search only renders listings in the visible tab of
+ * a window. Background tabs return nothing there, so a temporary unfocused
+ * popup window is used as the last attempt and closed right after reading.
+ */
+const VISIBLE_WINDOW_RETAILERS: ReadonlySet<TaiwanPriceSearchPlan["retailer"]> = new Set(["pchome", "shopee"]);
 
 export async function compareTaiwanPrices(
   tabs: SearchTabs, plan: TaiwanPriceSearchPlan, signal: AbortSignal, windows?: SearchWindows,
@@ -13,10 +19,11 @@ export async function compareTaiwanPrices(
   if ((exact?.products.length ?? 0) >= MIN_COMPARABLE_LISTINGS) return exact ?? undefined;
   const broader = fallback ? await readSearchTab(tabs, plan, fallback, signal, 10_000) : undefined;
   const best = (broader?.products.length ?? 0) > (exact?.products.length ?? 0) ? broader : exact;
-  if (best || plan.retailer !== "pchome" || !windows) return best ?? undefined;
+  if ((best?.products.length ?? 0) > 0 || !VISIBLE_WINDOW_RETAILERS.has(plan.retailer) || !windows) return best ?? undefined;
 
-  // Some PChome searches only populate results in the visible tab of a window.
-  return await readSearchTab(tabs, plan, fallback ?? plan.searchKeyword, signal, 10_000, windows) ?? undefined;
+  // Retry once with the shorter keyword in a temporary visible window.
+  const visible = await readSearchTab(tabs, plan, fallback ?? plan.searchKeyword, signal, 10_000, windows);
+  return (visible?.products.length ?? 0) > 0 ? visible ?? undefined : best ?? visible ?? undefined;
 }
 
 async function readSearchTab(
@@ -26,7 +33,7 @@ async function readSearchTab(
   const url = taiwanSearchUrl(plan.retailer, keyword);
   const searchWindow = windows ? await windows.create({ focused: false, type: "popup", url }) : undefined;
   const windowId = searchWindow?.id;
-  if (windows && typeof windowId !== "number") throw new Error("無法開啟 PChome 搜尋視窗。");
+  if (windows && typeof windowId !== "number") throw new Error("無法開啟暫時搜尋視窗。");
   const tabId = windows ? searchWindow?.tabs?.[0]?.id : (await tabs.create({ active: false, url })).id;
   let closing: Promise<void> | undefined;
   const close = (): Promise<void> => closing ??= (

@@ -1,17 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   appendDecisionEvent,
+  DECISION_RETENTION_MS,
   loadDecisionSession,
+  pruneExpiredDecisionEvents,
   resetDecisionSession,
 } from "./decisionReplayStorage.js";
-import { createDecisionEvent } from "../shared/decisionReplay.ts";
+import { createDecisionEvent } from "../shared/decisionReplay.js";
 
 function createStorage() {
-  let value;
+  let value: unknown;
   return {
     get: async () => ({ decisionReplaySession: value }),
-    set: async (next) => {
+    set: async (next: Record<string, unknown>) => {
       value = next.decisionReplaySession;
     },
   };
@@ -50,5 +52,27 @@ describe("Decision Replay storage", () => {
     await resetDecisionSession(storage);
     const session = await appendDecisionEvent({ ...first, leftAt: 5000, durationMs: 4000 }, storage);
     expect(session.events).toEqual([]);
+  });
+
+  it("removes events older than the retention window and keeps recent ones", async () => {
+    const storage = createStorage();
+    const now = 100 * 24 * 60 * 60 * 1000;
+    const old = createDecisionEvent("PRODUCT_CLICK", now - DECISION_RETENTION_MS - 1, { productId: "temu:1" });
+    const recent = createDecisionEvent("PRODUCT_CLICK", now - 1000, { productId: "temu:2" });
+    await appendDecisionEvent(old, storage);
+    await appendDecisionEvent(recent, storage);
+
+    const session = await pruneExpiredDecisionEvents(now, storage);
+    expect(session.events.map((event) => event.productId)).toEqual(["temu:2"]);
+    expect((await loadDecisionSession(storage)).events).toHaveLength(1);
+  });
+
+  it("does not rewrite storage when nothing has expired", async () => {
+    const storage = createStorage();
+    const recent = createDecisionEvent("PRODUCT_CLICK", 5000, { productId: "temu:2" });
+    await appendDecisionEvent(recent, storage);
+    const set = vi.spyOn(storage, "set");
+    await pruneExpiredDecisionEvents(6000, storage);
+    expect(set).not.toHaveBeenCalled();
   });
 });

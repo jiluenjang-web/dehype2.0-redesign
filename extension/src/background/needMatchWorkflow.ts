@@ -7,6 +7,7 @@ import {
   type NeedMatchStorage,
 } from "../shared/needMatch.js";
 import type { ProductInfoValueOnly } from "../shared/productInfo.js";
+import { applyTaiwanNeedMatchModel, evaluateTaiwanNeedMatch } from "../shared/taiwanNeedMatch.js";
 import { loadUserNeed, type UserNeedStorage } from "../shared/userNeed.js";
 
 const MISSING_USER_NEED_MESSAGE =
@@ -31,23 +32,51 @@ export async function runNeedMatchWorkflow({
   await trySaveAnalysis(storage, { state: "analyzing", analysisId });
 
   try {
-    const settings = await loadAiSettings(storage);
-    if (settings.state !== "remote") {
-      throw new Error("Open Dehype and save your AI provider, model, and API key.");
-    }
-
     const userNeed = await loadUserNeed(storage);
     if (!userNeed) {
       throw new Error(MISSING_USER_NEED_MESSAGE);
     }
 
-    const result = await analyzeNeedMatch({
-      settings,
-      productValues,
-      userNeed,
-      fetchImpl,
-    });
-    const success = { state: "success", analysisId, result } as const;
+    // The deterministic result is always available, so Need Match works
+    // without an AI provider. A configured model may only fill requirements
+    // that the on-device rules leave unknown; the budget stays deterministic.
+    const local = evaluateTaiwanNeedMatch({
+      name: productValues.name ?? "",
+      price: productValues.currentPrice,
+      description: productValues.description,
+      marketplace: true,
+    }, userNeed);
+
+    const settings = await loadAiSettings(storage).catch(() => null);
+    if (settings?.state !== "remote") {
+      const success = { state: "success", analysisId, result: local, source: "local" } as const;
+      await tryFinishAnalysis(storage, success);
+      return success;
+    }
+
+    let success: Extract<NeedMatchAnalysisState, { state: "success" }>;
+    try {
+      // Budget and prices are judged on-device; the model only needs the
+      // wording to check the saved criteria (data minimization).
+      const model = await analyzeNeedMatch({
+        settings,
+        productValues: {
+          ...(productValues.name !== undefined && { name: productValues.name }),
+          ...(productValues.description !== undefined && { description: productValues.description }),
+        },
+        userNeed: { ...userNeed, minBudget: null, maxBudget: null },
+        fetchImpl,
+      });
+      success = { state: "success", analysisId, result: applyTaiwanNeedMatchModel(local, model), source: "model" };
+    } catch (error) {
+      success = {
+        state: "success",
+        analysisId,
+        result: local,
+        source: "local",
+        notice: `AI provider unavailable, showing the on-device result. ${errorMessage(error)}`.slice(0, 300),
+      };
+    }
     await tryFinishAnalysis(storage, success);
     return success;
   } catch (error) {

@@ -2,3 +2,5 @@
 node_modules/
 dist/
 coverage/
+# Raw page captures must be reviewed and trimmed before becoming fixtures.
+tests/fixtures/retailers/*.captured.html

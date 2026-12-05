@@ -1,6 +1,6 @@
 {
   "name": "dehype",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,7 +14,9 @@
     "build": "tsc --noEmit && vite build && vite build --config vite.content.config.ts && npm run validate:build",
     "validate:build": "node scripts/validate-build.mjs",
     "build:reviewer": "node scripts/build-reviewer.mjs",
-    "evaluate:promotions": "node scripts/evaluate-promotions.mjs"
+    "evaluate:promotions": "node scripts/evaluate-promotions.mjs",
+    "acceptance": "node scripts/acceptance/run-acceptance.mjs",
+    "capture:snapshot": "node scripts/acceptance/capture-snapshot.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
